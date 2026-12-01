@@ -10,21 +10,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: clair, sobre, factuel — un document qu'on lit pour savoir exactement ce qui arrive à ses données.
-IDEA: une fiche de procédure de cockpit : sections numérotées par titre, réponse d'abord.
-PICTURE: un encadré résumé en haut, lisible en dix secondes.
+VOICE: clair, sobre, factuel — on lit ce document pour savoir exactement ce qui arrive à ses données.
+IDEA: une fiche de procédure de cockpit : réponse d'abord, puis les détails par app.
+PICTURE: un encadré résumé en haut, lisible en dix secondes, puis un tableau par app.
 COLOUR and TYPE: même noir de cockpit et cyan que le site; Chakra Petch pour les titres, Inter pour le texte.
 LAYOUT: une colonne de lecture, sommaire en ligne, pied identique au site.
 */
-:root{color-scheme:dark;--bg:#04070c;--panel:#0a111b;--panel2:#0e1825;--line:#1c2a3b;--ink:#e6eef7;--dim:#9fb2c6;--cyan:#33d6f0;--grn:#46e08a}
+:root{color-scheme:dark;--bg:#04070c;--panel:#0a111b;--panel2:#0e1825;--line:#1c2a3b;--ink:#e6eef7;--dim:#9fb2c6;--cyan:#33d6f0;--grn:#46e08a;--mag:#e45cf0;--amb:#ffb84d}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--cyan)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-h1,h2{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
 h1{font-size:clamp(32px,4.4vw,46px)}
 h2{font-size:22px;margin:44px 0 12px}
+h3{font-size:18px;margin:26px 0 8px;color:var(--c,var(--cyan))}
 p,ul{margin:0 0 14px}
 ul{padding-left:22px}
 li{margin-bottom:6px}
@@ -36,7 +37,7 @@ nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;
 .back:hover{color:var(--ink)}
 .lang{min-height:44px;min-width:52px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 15px "Chakra Petch",sans-serif;cursor:pointer}
 .lang:hover{border-color:var(--cyan)}
-main{max-width:760px;margin:0 auto;padding:clamp(32px,5vw,64px) max(5vw,16px) 64px}
+main{max-width:780px;margin:0 auto;padding:clamp(32px,5vw,64px) max(5vw,16px) 64px}
 .meta{color:var(--dim);margin-top:12px}
 .sum{margin:28px 0 8px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--grn);border-radius:10px;padding:20px 22px}
 .sum b{font-family:"Chakra Petch";font-size:18px;display:block;margin-bottom:8px}
@@ -47,10 +48,11 @@ table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:15px}
 th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
 th{color:var(--dim);font-weight:500}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.c-cyan{--c:var(--cyan)}.c-grn{--c:var(--grn)}.c-amb{--c:var(--amb)}.c-mag{--c:var(--mag)}
 [data-l]{display:none}
 html[lang=fr] [data-l=fr],html[lang=en] [data-l=en]{display:block}
 footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--dim);font-size:14px;text-align:center}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-h);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--dim)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-h);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--dim)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -73,57 +75,95 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--d
   <div class="sum">
     <b>En bref</b>
     <ul>
-      <li>Nos apps fonctionnent sans compte et conservent vos données de vol sur votre appareil.</li>
-      <li>Nous ne vendons, ne louons et n'échangeons aucun renseignement personnel.</li>
-      <li>Aucune publicité et aucun pistage publicitaire dans nos apps ni sur notre site.</li>
-      <li>Les paiements sont traités par Apple ou Stripe; nous ne voyons jamais votre numéro de carte.</li>
+      <li>Nos apps demandent un compte : nous conservons votre nom, votre courriel, le statut de votre accès et de votre abonnement.</li>
+      <li>Vos calculs de temps de service, de dégivrage et vos recherches de routes se font sur votre appareil.</li>
+      <li>ETD Flight Day conserve les données de vol de votre exploitant, y compris le manifeste passagers, chez Google Cloud à Montréal.</li>
+      <li>Aucune publicité, aucun traceur d'analyse, aucune vente de renseignements.</li>
+      <li>Les paiements sont traités par Stripe ou Apple; nous ne voyons jamais votre numéro de carte.</li>
       <li>Une question ou une demande : <a href="mailto:info@etdflight.com">info@etdflight.com</a>.</li>
     </ul>
   </div>
 
   <ul class="toc">
-    <li><a href="#fr-portee">Portée</a></li><li><a href="#fr-donnees">Données</a></li><li><a href="#fr-paiements">Paiements</a></li><li><a href="#fr-site">Site web</a></li><li><a href="#fr-tiers">Tiers</a></li><li><a href="#fr-conservation">Conservation</a></li><li><a href="#fr-droits">Vos droits</a></li><li><a href="#fr-contact">Contact</a></li>
+    <li><a href="#fr-portee">Portée</a></li><li><a href="#fr-commun">Comptes</a></li><li><a href="#fr-apps">Par app</a></li><li><a href="#fr-paiements">Paiements</a></li><li><a href="#fr-tiers">Fournisseurs</a></li><li><a href="#fr-conservation">Conservation</a></li><li><a href="#fr-droits">Vos droits</a></li><li><a href="#fr-contact">Contact</a></li>
   </ul>
 
   <h2 id="fr-portee">1. Qui sommes-nous et à quoi s'applique cette politique</h2>
-  <p>Logiciels ETD Flight est une entreprise individuelle immatriculée au Québec. Cette politique s'applique au site etdflight.com et à toutes les apps de la suite ETD Flight : ETD Flight Day, Legal Till, Clean Concept et Preferred IFR Route, sur iPhone, iPad et le web.</p>
+  <p>Logiciels ETD Flight est une entreprise individuelle immatriculée au Québec. Cette politique s'applique au site etdflight.com et à toutes les apps de la suite ETD Flight : ETD Flight Day (app web, portail bureau et app iPad/iPhone), Legal Till, Clean Concept et Preferred IFR Route. Chaque app peut aussi avoir sa propre page de confidentialité, plus détaillée; en cas de différence, la plus protectrice pour vous s'applique.</p>
   <p>Nous respectons la Loi sur la protection des renseignements personnels dans le secteur privé du Québec (Loi 25) et la Loi sur la protection des renseignements personnels et les documents électroniques (LPRPDE) du Canada.</p>
 
-  <h2 id="fr-donnees">2. Les données que nous traitons</h2>
+  <h2 id="fr-commun">2. Ce que nous conservons pour toutes les apps</h2>
+  <ul>
+    <li><b>Compte</b> : prénom, nom, adresse courriel et mot de passe. Le mot de passe est géré par Google Firebase Authentication; nous ne le voyons jamais.</li>
+    <li><b>Approbation de l'accès</b> : chaque nouveau compte est examiné. Nous notons si l'accès est en attente, approuvé, suspendu ou refusé, et quand il a été examiné.</li>
+    <li><b>Abonnement</b> : numéro de client Stripe, statut de l'abonnement, date de renouvellement ou de fin, et code promotionnel utilisé, le cas échéant. Si nous créons un code promotionnel personnel, nous conservons votre courriel avec ce code et la date de son utilisation.</li>
+    <li><b>Journaux techniques</b> : nos fournisseurs d'hébergement enregistrent automatiquement des données comme l'adresse IP, le type de navigateur et l'heure d'accès, pour la sécurité et le bon fonctionnement du service. Nos fonctions serveur consignent aussi les erreurs.</li>
+    <li><b>Sur votre appareil</b> : vos préférences, vos derniers calculs ou recherches et une copie du statut de votre abonnement sont conservés dans le stockage local du navigateur ou de l'app, pour fonctionner hors ligne. Ces données ne nous sont pas envoyées. Vous pouvez les effacer en vous déconnectant et en supprimant les données du site ou de l'app.</li>
+  </ul>
+
+  <h2 id="fr-apps">3. Ce qui est propre à chaque app</h2>
+
+  <h3 class="c-grn">Legal Till — temps de service</h3>
+  <p>Les détails de votre service (heures, aéroports, équipage) sont calculés sur votre appareil et ne nous sont jamais envoyés. La réglementation choisie (par exemple RAC 700 ou FAR 117) est enregistrée dans votre compte pour vous suivre d'un appareil à l'autre.</p>
+
+  <h3 class="c-amb">Clean Concept — temps d'efficacité de dégivrage</h3>
+  <p>Les calculs (météo, liquide, minuterie) se font sur votre appareil et ne nous sont jamais envoyés. Pour obtenir un METAR, l'app transmet seulement le code de station à 4 lettres que vous entrez, par notre relais, au service public Aviation Weather Center des États-Unis.</p>
+
+  <h3 class="c-mag">Preferred IFR Route — routes IFR</h3>
+  <p>Vos recherches et vos routes restent sur votre appareil. Les fichiers de données de routes sont téléchargés seulement par les comptes approuvés.</p>
+
+  <h3 class="c-cyan">ETD Flight Day — journée de vol des exploitants</h3>
+  <p>ETD Flight Day est fourni à des exploitants aériens, qui décident quels pilotes et quels employés de bureau l'utilisent. L'exploitant reste responsable des renseignements sur ses vols et ses passagers qu'il met dans ETD; nous les traitons pour son compte.</p>
   <table class="stack">
-    <thead><tr><th>Donnée</th><th>Où elle se trouve</th><th>Pourquoi</th></tr></thead>
+    <thead><tr><th>Données</th><th>Détail</th></tr></thead>
     <tbody>
-      <tr><td data-h="Donnée">Données de vol saisies (heures, étapes, aéroports, températures, choix de réglementation)</td><td data-h="Où">Sur votre appareil seulement</td><td data-h="Pourquoi">Faire les calculs que vous demandez</td></tr>
-      <tr><td data-h="Donnée">Préférences de l'app (langue, unités, réglages)</td><td data-h="Où">Sur votre appareil seulement</td><td data-h="Pourquoi">Retrouver vos réglages</td></tr>
-      <tr><td data-h="Donnée">Statut d'abonnement</td><td data-h="Où">Apple ou Stripe</td><td data-h="Pourquoi">Donner accès aux fonctions payantes</td></tr>
-      <tr><td data-h="Donnée">Courriels que vous nous envoyez</td><td data-h="Où">Notre boîte courriel (Google Workspace)</td><td data-h="Pourquoi">Vous répondre et offrir du soutien</td></tr>
+      <tr><td data-h="Données">Utilisateurs</td><td data-h="Détail">Nom, courriel, entreprise et rôle de chaque pilote ou employé de bureau.</td></tr>
+      <tr><td data-h="Données">Documents de vol</td><td data-h="Détail">Feuilles de route, journaux de navigation, briefings météo, documents de masse et centrage et de performance (PDF), et les valeurs qu'ETD en extrait.</td></tr>
+      <tr><td data-h="Données">Passagers</td><td data-h="Détail">Nom, date de naissance, numéro, nationalité et expiration du passeport tels qu'imprimés sur la feuille de route de l'exploitant, pour préparer le manifeste.</td></tr>
+      <tr><td data-h="Données">Dossiers de vol</td><td data-h="Détail">Heures, carburant, dépenses et photos de reçus, signatures, rapports de pilote et historique des modifications (qui a changé quoi, et quand).</td></tr>
     </tbody>
   </table>
-  <p>Nous ne demandons ni votre nom, ni votre employeur, ni votre numéro de licence pour utiliser les apps. Si vous supprimez une app, les données qu'elle conservait sur votre appareil sont supprimées avec elle. Si une sauvegarde iCloud de votre appareil est activée, Apple peut inclure ces données dans votre sauvegarde personnelle, selon ses propres règles.</p>
-  <p>Si une fonction future exige d'envoyer des données à nos serveurs, par exemple une synchronisation entre appareils, nous mettrons cette politique à jour avant de la lancer et elle sera facultative.</p>
+  <ul>
+    <li><b>Lieu</b> : ces données sont conservées chez Google Firebase, dans la région Google Cloud de Montréal, au Canada. Chaque appareil garde une copie de travail pour fonctionner hors ligne. Les données de chaque exploitant sont séparées de celles des autres exploitants.</li>
+    <li><b>Vérification de passeport</b> : la caméra lit seulement les deux lignes lisibles par machine de la page photo, sur l'appareil. Aucune image n'est conservée, aucune donnée biométrique n'est utilisée et le texte du passeport n'est envoyé nulle part. ETD conserve seulement le résultat (concordance ou non, champ différent, pilote et heure).</li>
+    <li><b>Intelligence artificielle</b> : pour apprendre la mise en page d'un nouveau format de document, ETD peut envoyer à un service d'IA (Anthropic) un squelette du document où les lettres et les chiffres des valeurs sont masqués. Pour certains documents, comme les feuilles de route, le texte réel de lignes non liées aux passagers (itinéraire, équipage, services au sol) peut aussi être transmis. Le manifeste passagers et les documents de voyage sont toujours masqués, et l'envoi est bloqué si un courriel, un numéro de passeport ou une date de naissance reste lisible.</li>
+    <li><b>Météo</b> : seuls les codes d'aéroport (par exemple CYUL) sont envoyés à l'Aviation Weather Center des États-Unis.</li>
+    <li><b>Suivi des vols</b> : la carte de suivi affiche des positions d'aéronefs publiques provenant d'adsb.fi et d'OpenSky Network, sur des fonds de carte de MapTiler et d'OpenFreeMap. Ces services reçoivent l'adresse IP de l'appareil qui affiche la carte.</li>
+    <li><b>Synchronisation entre iPad</b> : le partage entre commandant et copilote sans Internet passe directement d'un iPad à l'autre, avec chiffrement obligatoire.</li>
+    <li><b>Rapports d'erreur</b> : les problèmes détectés par l'app sont envoyés au soutien d'ETD après retrait des noms de passagers, des courriels et des numéros de documents.</li>
+  </ul>
 
-  <h2 id="fr-paiements">3. Abonnements et paiements</h2>
-  <p>Sur iPhone et iPad, les abonnements passent par les achats intégrés d'Apple. Sur le web, ils passent par Stripe. Apple et Stripe traitent votre paiement selon leurs propres politiques de confidentialité. Nous recevons seulement ce qu'il faut pour gérer l'abonnement, comme son statut, sa date de renouvellement et, pour Stripe, l'adresse courriel associée. Nous ne recevons jamais votre numéro de carte complet.</p>
+  <h2 id="fr-paiements">4. Abonnements et paiements</h2>
+  <p>Sur le web, les abonnements passent par Stripe, qui recueille vos coordonnées de carte et de facturation sur sa propre page sécurisée. Sur iPhone et iPad, ils pourront passer par les achats intégrés d'Apple. Nous ne recevons jamais votre numéro de carte complet.</p>
 
-  <h2 id="fr-site">4. Notre site web</h2>
-  <p>etdflight.com n'utilise aucun témoin (cookie) publicitaire ni outil de statistiques. Votre choix de langue est conservé dans votre navigateur seulement. Le site est hébergé par GitHub Pages, qui peut enregistrer votre adresse IP dans ses journaux techniques pour la sécurité du service. Les polices de caractères sont fournies par Google Fonts, qui reçoit votre adresse IP lors du chargement.</p>
+  <h2>5. Notre site web</h2>
+  <p>etdflight.com n'utilise aucun témoin (cookie) ni outil de statistiques. Votre choix de langue est conservé dans votre navigateur seulement. Le site est hébergé par GitHub Pages et ses polices proviennent de Google Fonts; ces services reçoivent votre adresse IP lors du chargement.</p>
 
-  <h2 id="fr-tiers">5. Fournisseurs externes</h2>
-  <p>Nous faisons appel à ces fournisseurs, dont certains peuvent traiter des données à l'extérieur du Québec, notamment aux États-Unis : Apple (App Store et achats intégrés), Stripe (paiements web), Google Workspace (courriel), GitHub (hébergement du site) et Google Fonts. Nous ne leur communiquons que ce qui est nécessaire au service rendu. Nous ne vendons aucun renseignement personnel et ne le communiquons à personne d'autre, sauf si la loi l'exige.</p>
+  <h2 id="fr-tiers">6. Fournisseurs de services</h2>
+  <p>Nous communiquons des renseignements seulement aux fournisseurs qui font fonctionner les apps, et seulement pour les fins décrites ici :</p>
+  <ul>
+    <li><b>Google (Firebase et Google Cloud)</b> : hébergement, connexion, base de données, fichiers et fonctions serveur.</li>
+    <li><b>Stripe</b> et <b>Apple</b> : paiements et gestion des abonnements.</li>
+    <li><b>Anthropic</b> : apprentissage des formats de documents dans ETD Flight Day, comme décrit ci-dessus.</li>
+    <li><b>Google Workspace</b> : notre courriel. <b>GitHub</b> : hébergement du site.</li>
+    <li><b>Aviation Weather Center, adsb.fi, OpenSky Network, MapTiler, OpenFreeMap</b> : météo, positions d'aéronefs et cartes; ils ne reçoivent que des codes d'aéroport ou de station et l'adresse IP de l'appareil.</li>
+  </ul>
+  <p>Certains de ces fournisseurs peuvent traiter des données à l'extérieur du Québec et du Canada, notamment aux États-Unis, où elles peuvent être soumises aux lois locales. Nous ne vendons ni ne louons aucun renseignement et ne le communiquons à personne d'autre, sauf si la loi l'exige.</p>
 
-  <h2 id="fr-conservation">6. Conservation et sécurité</h2>
-  <p>Nous conservons les échanges par courriel aussi longtemps qu'ils sont utiles au soutien, puis nous les supprimons. Les dossiers d'abonnement sont conservés le temps exigé par les lois fiscales. Nous protégeons les renseignements avec des mesures raisonnables : comptes protégés par authentification à deux facteurs et accès limité au propriétaire de l'entreprise. Si un incident de confidentialité présentait un risque de préjudice sérieux, nous vous aviserions, ainsi que la Commission d'accès à l'information, comme la loi l'exige.</p>
+  <h2 id="fr-conservation">7. Conservation et sécurité</h2>
+  <p>Nous conservons les renseignements de votre compte tant que le compte existe. Dans ETD Flight Day, les documents et dossiers de vol sont conservés avec les archives de vol tant que l'exploitant utilise ETD, parce qu'ils appuient ses dossiers réglementaires et de sécurité. Si vous demandez la suppression de votre compte, nous supprimons le compte et le dossier d'abonnement; Stripe et les lois fiscales peuvent exiger de conserver les dossiers de facturation plus longtemps.</p>
+  <p>Toutes les connexions sont chiffrées (HTTPS). L'accès est limité par compte et par rôle, et contrôlé sur le serveur. Aucun système n'est parfaitement sûr : si un incident de confidentialité présentait un risque de préjudice sérieux, nous vous aviserions, ainsi que la Commission d'accès à l'information, comme la loi l'exige.</p>
 
-  <h2>7. Enfants</h2>
-  <p>Nos apps s'adressent aux professionnels de l'aviation. Elles ne visent pas les enfants de moins de 14 ans et nous ne recueillons pas sciemment leurs renseignements.</p>
+  <h2>8. Enfants</h2>
+  <p>Nos apps s'adressent aux professionnels de l'aviation et ne visent pas les enfants de moins de 14 ans.</p>
 
-  <h2 id="fr-droits">8. Vos droits</h2>
-  <p>Vous pouvez en tout temps nous demander d'accéder aux renseignements personnels que nous détenons sur vous, de les corriger ou de les supprimer, ou retirer votre consentement. Écrivez-nous; nous répondrons dans les 30 jours. Si vous n'êtes pas satisfait de notre réponse, vous pouvez vous adresser à la Commission d'accès à l'information du Québec ou au Commissariat à la protection de la vie privée du Canada.</p>
+  <h2 id="fr-droits">9. Vos droits</h2>
+  <p>Vous pouvez demander à consulter les renseignements personnels que nous détenons sur vous, à les faire corriger ou à faire supprimer votre compte. Vous pouvez aussi retirer votre consentement en annulant votre abonnement et en demandant la suppression de votre compte. Nous répondons dans les 30 jours. Un passager qui veut savoir quels renseignements sont détenus à son sujet dans ETD Flight Day, ou les faire corriger, doit s'adresser à l'exploitant avec qui il a voyagé. Si notre réponse ne vous satisfait pas, vous pouvez vous adresser à la Commission d'accès à l'information du Québec ou au Commissariat à la protection de la vie privée du Canada.</p>
 
-  <h2>9. Modifications</h2>
-  <p>Si nous modifions cette politique, nous publierons la nouvelle version sur cette page avec sa date d'entrée en vigueur. Si un changement est important, nous l'annoncerons aussi dans les apps.</p>
+  <h2>10. Modifications</h2>
+  <p>Nous publierons toute nouvelle version sur cette page avec sa date d'entrée en vigueur. Si un changement est important, nous l'annoncerons aussi dans les apps ou par courriel.</p>
 
-  <h2 id="fr-contact">10. Responsable et contact</h2>
+  <h2 id="fr-contact">11. Responsable et contact</h2>
   <div class="box">
     <p><b>Responsable de la protection des renseignements personnels</b><br>Guillaume Tanguay, Logiciels ETD Flight<br>Québec, Canada<br>Courriel : <a href="mailto:info@etdflight.com">info@etdflight.com</a></p>
   </div>
@@ -137,64 +177,102 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--d
   <div class="sum">
     <b>In short</b>
     <ul>
-      <li>Our apps work without an account and keep your flight data on your device.</li>
-      <li>We never sell, rent or trade personal information.</li>
-      <li>No ads and no ad tracking in our apps or on our website.</li>
-      <li>Payments are handled by Apple or Stripe; we never see your card number.</li>
+      <li>Our apps require an account: we keep your name, your email, and the status of your access and subscription.</li>
+      <li>Your duty-time and de-icing calculations and your route searches run on your device.</li>
+      <li>ETD Flight Day stores your operator's flight data, including the passenger manifest, with Google Cloud in Montréal.</li>
+      <li>No advertising, no analytics trackers, and we never sell information.</li>
+      <li>Payments are handled by Stripe or Apple; we never see your card number.</li>
       <li>Questions or requests: <a href="mailto:info@etdflight.com">info@etdflight.com</a>.</li>
     </ul>
   </div>
 
   <ul class="toc">
-    <li><a href="#en-scope">Scope</a></li><li><a href="#en-data">Data</a></li><li><a href="#en-payments">Payments</a></li><li><a href="#en-site">Website</a></li><li><a href="#en-third">Third parties</a></li><li><a href="#en-retention">Retention</a></li><li><a href="#en-rights">Your rights</a></li><li><a href="#en-contact">Contact</a></li>
+    <li><a href="#en-scope">Scope</a></li><li><a href="#en-common">Accounts</a></li><li><a href="#en-apps">By app</a></li><li><a href="#en-payments">Payments</a></li><li><a href="#en-third">Providers</a></li><li><a href="#en-retention">Retention</a></li><li><a href="#en-rights">Your rights</a></li><li><a href="#en-contact">Contact</a></li>
   </ul>
 
   <h2 id="en-scope">1. Who we are and what this policy covers</h2>
-  <p>Logiciels ETD Flight is a sole proprietorship registered in Québec, Canada. This policy covers the etdflight.com website and every app in the ETD Flight suite: ETD Flight Day, Legal Till, Clean Concept and Preferred IFR Route, on iPhone, iPad and the web.</p>
+  <p>Logiciels ETD Flight is a sole proprietorship registered in Québec, Canada. This policy covers the etdflight.com website and every app in the ETD Flight suite: ETD Flight Day (web app, office portal and iPad/iPhone app), Legal Till, Clean Concept and Preferred IFR Route. Each app may also have its own, more detailed privacy page; where they differ, the one more protective of you applies.</p>
   <p>We comply with Québec's Act respecting the protection of personal information in the private sector (Law 25) and Canada's Personal Information Protection and Electronic Documents Act (PIPEDA).</p>
 
-  <h2 id="en-data">2. The data we handle</h2>
+  <h2 id="en-common">2. What we keep for every app</h2>
+  <ul>
+    <li><b>Account</b>: first name, last name, email address and a password. The password is handled by Google Firebase Authentication; we never see it.</li>
+    <li><b>Access approval</b>: each new account is reviewed. We record whether access is pending, approved, suspended or refused, and when it was reviewed.</li>
+    <li><b>Subscription</b>: Stripe customer number, subscription status, renewal or end date, and any promo code you used. If we create a personal promo code for you, we store your email with the code and when you used it.</li>
+    <li><b>Technical logs</b>: our hosting providers automatically record data such as IP address, browser type and time of access, to keep the service secure and working. Our server functions also log errors.</li>
+    <li><b>On your device</b>: your preferences, your latest calculations or searches and a copy of your subscription status are kept in the browser's or app's local storage so it can work offline. This data is not sent to us. You can erase it by signing out and clearing the site or app data.</li>
+  </ul>
+
+  <h2 id="en-apps">3. What is specific to each app</h2>
+
+  <h3 class="c-grn">Legal Till — duty time</h3>
+  <p>Your duty details (times, airports, crew) are calculated on your device and never sent to us. The regulation you choose (for example CAR 700 or FAR 117) is saved to your account so it follows you across devices.</p>
+
+  <h3 class="c-amb">Clean Concept — de-icing holdover times</h3>
+  <p>Calculations (weather, fluid, timer) run on your device and are never sent to us. To get a METAR, the app sends only the 4-letter station code you enter, through our relay, to the public U.S. Aviation Weather Center.</p>
+
+  <h3 class="c-mag">Preferred IFR Route — IFR routes</h3>
+  <p>Your searches and routes stay on your device. Route data files are downloaded only by approved accounts.</p>
+
+  <h3 class="c-cyan">ETD Flight Day — the operator's flight day</h3>
+  <p>ETD Flight Day is provided to aviation operators, who decide which pilots and office staff use it. The operator remains responsible for the flight and passenger information it puts in ETD; we process it on the operator's behalf.</p>
   <table class="stack">
-    <thead><tr><th>Data</th><th>Where it lives</th><th>Why</th></tr></thead>
+    <thead><tr><th>Data</th><th>Detail</th></tr></thead>
     <tbody>
-      <tr><td data-h="Data">Flight data you enter (times, legs, airports, temperatures, regulation choice)</td><td data-h="Where">On your device only</td><td data-h="Why">To run the calculations you ask for</td></tr>
-      <tr><td data-h="Data">App preferences (language, units, settings)</td><td data-h="Where">On your device only</td><td data-h="Why">To keep your settings</td></tr>
-      <tr><td data-h="Data">Subscription status</td><td data-h="Where">Apple or Stripe</td><td data-h="Why">To unlock paid features</td></tr>
-      <tr><td data-h="Data">Emails you send us</td><td data-h="Where">Our mailbox (Google Workspace)</td><td data-h="Why">To reply and provide support</td></tr>
+      <tr><td data-h="Data">Users</td><td data-h="Detail">Name, email, company and role of each pilot or office user.</td></tr>
+      <tr><td data-h="Data">Flight documents</td><td data-h="Detail">Trip sheets, navigation logs, weather briefings, weight &amp; balance and performance documents (PDF), and the values ETD reads from them.</td></tr>
+      <tr><td data-h="Data">Passengers</td><td data-h="Detail">Name, date of birth, passport number, nationality and passport expiry as printed on the operator's trip sheet, to prepare the manifest.</td></tr>
+      <tr><td data-h="Data">Flight records</td><td data-h="Detail">Times, fuel, expenses and receipt photos, signatures, pilot reports and an audit trail of changes (who changed what, and when).</td></tr>
     </tbody>
   </table>
-  <p>We do not ask for your name, employer or licence number to use the apps. Deleting an app deletes the data it kept on your device. If iCloud Backup is turned on for your device, Apple may include that data in your personal backup under its own terms.</p>
-  <p>If a future feature needs to send data to our servers, such as syncing between devices, we will update this policy before launching it and the feature will be optional.</p>
+  <ul>
+    <li><b>Location</b>: this data is stored with Google Firebase, in Google Cloud's Montréal, Canada region. Each device keeps a working copy for offline use. Each operator's data is kept separate from every other operator's.</li>
+    <li><b>Passport check</b>: the camera reads only the two machine-readable lines of the photo page, on the device. No image is stored, no biometric data is used and the passport text is never sent anywhere. ETD keeps only the result (match or not, which field differs, the pilot and the time).</li>
+    <li><b>Artificial intelligence</b>: to learn the layout of a new document format, ETD can send an AI service (Anthropic) a skeleton of the document in which the letters and digits of values are masked. For some documents, such as trip sheets, the real text of rows unrelated to passengers (itinerary, crew, ground handling) may also be sent. The passenger manifest and travel documents are always masked, and the request is blocked if an email, passport number or date of birth is still readable.</li>
+    <li><b>Weather</b>: only airport codes (for example CYUL) are sent to the U.S. Aviation Weather Center.</li>
+    <li><b>Flight tracking</b>: the tracking map shows public aircraft positions from adsb.fi and OpenSky Network, on map tiles from MapTiler and OpenFreeMap. These services receive the IP address of the device showing the map.</li>
+    <li><b>iPad-to-iPad sync</b>: sharing between the captain and first officer without Internet goes directly from one iPad to the other, with encryption required.</li>
+    <li><b>Error reports</b>: problems detected by the app are sent to ETD support after passenger names, emails and document numbers are removed.</li>
+  </ul>
 
-  <h2 id="en-payments">3. Subscriptions and payments</h2>
-  <p>On iPhone and iPad, subscriptions go through Apple's in-app purchase system. On the web, they go through Stripe. Apple and Stripe process your payment under their own privacy policies. We receive only what we need to manage your subscription, such as its status, its renewal date and, for Stripe, the associated email address. We never receive your full card number.</p>
+  <h2 id="en-payments">4. Subscriptions and payments</h2>
+  <p>On the web, subscriptions go through Stripe, which collects your card and billing details on its own secure page. On iPhone and iPad, they may go through Apple's in-app purchases. We never receive your full card number.</p>
 
-  <h2 id="en-site">4. Our website</h2>
-  <p>etdflight.com uses no advertising cookies and no analytics tools. Your language choice is stored in your browser only. The site is hosted on GitHub Pages, which may log your IP address for the security of its service. Fonts are served by Google Fonts, which receives your IP address when they load.</p>
+  <h2>5. Our website</h2>
+  <p>etdflight.com uses no cookies and no analytics tools. Your language choice is stored in your browser only. The site is hosted on GitHub Pages and its fonts come from Google Fonts; these services receive your IP address when the page loads.</p>
 
-  <h2 id="en-third">5. Service providers</h2>
-  <p>We use the following providers, some of which may process data outside Québec, including in the United States: Apple (App Store and in-app purchases), Stripe (web payments), Google Workspace (email), GitHub (website hosting) and Google Fonts. We share only what each one needs to provide its service. We do not sell personal information or disclose it to anyone else unless the law requires it.</p>
+  <h2 id="en-third">6. Service providers</h2>
+  <p>We share information only with the providers that run the apps, and only for the purposes described here:</p>
+  <ul>
+    <li><b>Google (Firebase and Google Cloud)</b>: hosting, sign-in, database, files and server functions.</li>
+    <li><b>Stripe</b> and <b>Apple</b>: payments and subscription management.</li>
+    <li><b>Anthropic</b>: document-format learning in ETD Flight Day, as described above.</li>
+    <li><b>Google Workspace</b>: our email. <b>GitHub</b>: website hosting.</li>
+    <li><b>Aviation Weather Center, adsb.fi, OpenSky Network, MapTiler, OpenFreeMap</b>: weather, aircraft positions and maps; they receive only airport or station codes and the device's IP address.</li>
+  </ul>
+  <p>Some of these providers may process data outside Québec and Canada, including in the United States, where it may be subject to local laws. We do not sell or rent information or disclose it to anyone else unless the law requires it.</p>
 
-  <h2 id="en-retention">6. Retention and security</h2>
-  <p>We keep email exchanges as long as they are useful for support, then delete them. Subscription records are kept as long as tax law requires. We protect information with reasonable safeguards, including two-factor authentication on our accounts and access limited to the business owner. If a confidentiality incident posed a risk of serious harm, we would notify you and the Commission d'accès à l'information as the law requires.</p>
+  <h2 id="en-retention">7. Retention and security</h2>
+  <p>We keep your account information for as long as the account exists. In ETD Flight Day, flight documents and records are kept with the flight archive for as long as the operator uses ETD, because they support the operator's regulatory and safety records. If you ask us to delete your account, we delete the account and its subscription record; Stripe and tax law may require billing records to be kept longer.</p>
+  <p>All connections are encrypted (HTTPS). Access is limited by account and role and enforced on the server. No system is perfectly secure: if a confidentiality incident posed a risk of serious harm, we would notify you and the Commission d'accès à l'information as the law requires.</p>
 
-  <h2>7. Children</h2>
-  <p>Our apps are made for aviation professionals. They are not directed to children under 14, and we do not knowingly collect their information.</p>
+  <h2>8. Children</h2>
+  <p>Our apps are made for aviation professionals and are not directed to children under 14.</p>
 
-  <h2 id="en-rights">8. Your rights</h2>
-  <p>You may at any time ask to access, correct or delete the personal information we hold about you, or withdraw your consent. Write to us and we will reply within 30 days. If you are not satisfied with our answer, you may contact the Commission d'accès à l'information du Québec or the Office of the Privacy Commissioner of Canada.</p>
+  <h2 id="en-rights">9. Your rights</h2>
+  <p>You may ask to see the personal information we hold about you, to correct it, or to delete your account. You may also withdraw your consent by cancelling your subscription and asking us to delete your account. We reply within 30 days. A passenger who wants to know what information ETD Flight Day holds about them, or to have it corrected, should contact the operator they flew with. If you are not satisfied with our answer, you may contact the Commission d'accès à l'information du Québec or the Office of the Privacy Commissioner of Canada.</p>
 
-  <h2>9. Changes</h2>
-  <p>If we change this policy, we will post the new version on this page with its effective date. Significant changes will also be announced in the apps.</p>
+  <h2>10. Changes</h2>
+  <p>We will post any new version on this page with its effective date. Significant changes will also be announced in the apps or by email.</p>
 
-  <h2 id="en-contact">10. Privacy officer and contact</h2>
+  <h2 id="en-contact">11. Privacy officer and contact</h2>
   <div class="box">
     <p><b>Person in charge of the protection of personal information</b><br>Guillaume Tanguay, Logiciels ETD Flight<br>Québec, Canada<br>Email: <a href="mailto:info@etdflight.com">info@etdflight.com</a></p>
   </div>
 </article>
 </main>
 
-<footer><span data-l="fr">© 2026 Logiciels ETD Flight · Québec, Canada</span><span data-l="en">© 2026 Logiciels ETD Flight · Québec, Canada</span></footer>
+<footer>© 2026 Logiciels ETD Flight · Québec, Canada</footer>
 
 <script>{
 const btn=document.getElementById('lang');
