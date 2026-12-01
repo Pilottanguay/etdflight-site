@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETD Flight — Suite d'apps pour pilotes</title>
+<meta name="description" content="ETD Flight : une suite d'outils pour pilotes professionnels — ETD Flight Day, Legal Till, Clean Concept et Preferred IFR Route. Conçu au Québec.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: précis, calme, professionnel — la voix d'un briefing d'équipage.
+IDEA: la page se comporte comme un cockpit tout-écran (PFD + MFD) : chaque app est une page d'affichage.
+PICTURE: un PFD dessiné en SVG (horizon, rubans vitesse/altitude, boîtes de données ETD et FDP).
+COLOUR and TYPE: noir de cockpit, cyan des données, magenta du directeur de vol, vert « actif » en touche; Chakra Petch + Inter.
+LAYOUT: bandeau de navigation, héros en deux zones égales, grille MFD 2×2, bande intégration, bande réglementation, contact, pied.
+*/
+:root{color-scheme:dark;--bg:#04070c;--panel:#0a111b;--panel2:#0e1825;--line:#1c2a3b;--ink:#e6eef7;--dim:#8fa3b8;--cyan:#33d6f0;--mag:#e45cf0;--grn:#46e08a;--amb:#ffb84d;--sky:#1d5fae;--gnd:#6b4423}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cyan)}
+h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,54px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:600}
+h3{font-size:22px;font-weight:600}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(4,7,12,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Chakra Petch";font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;min-height:44px}
+.logo svg{width:30px;height:30px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--dim);text-decoration:none;font-weight:500;border-radius:6px}
+nav .lang{min-height:44px;min-width:52px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 15px 'Chakra Petch',sans-serif;cursor:pointer}nav .lang:hover{border-color:var(--cyan)}
+nav ul a:hover{color:var(--ink);background:var(--panel2)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero p.lead{font-size:18px;color:var(--dim);max-width:34em;margin-top:20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--cyan);color:var(--cyan);background:transparent}
+.btn.pri{background:var(--cyan);color:#021018}
+.btn:hover{filter:brightness(1.12)}
+.status{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px;color:var(--dim);font-size:14px}
+.status span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 10px var(--grn)}
+.bezel{background:linear-gradient(160deg,#1a2330,#0b1017);padding:14px;border-radius:18px;border:1px solid #253244;box-shadow:0 30px 80px -30px rgba(51,214,240,.25),inset 0 1px 0 rgba(255,255,255,.06)}
+.screen{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#000}
+.screen svg{position:absolute;inset:0;width:100%;height:100%;font-family:"Chakra Petch",sans-serif}
+.bez-foot{display:flex;justify-content:space-between;padding:10px 6px 0;color:#5d6d80;font-size:13px;font-family:"Chakra Petch"}
+/* MFD grid */
+.sec-head{display:grid;gap:14px;max-width:46em;margin-bottom:40px}
+.sec-head p{color:var(--dim);font-size:17px}
+.mfd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.app{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.app-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:var(--panel2);border-bottom:1px solid var(--line);font-family:"Chakra Petch";font-size:14px;color:var(--dim)}
+.tag{padding:3px 10px;border-radius:99px;border:1px solid currentColor;font-size:13px;white-space:nowrap}
+.app-body{padding:22px 22px 24px;display:grid;gap:14px;flex:1}
+.app-body p{color:var(--dim)}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:auto}
+.readout div{background:#05090f;padding:10px 12px}
+.readout small{display:block;color:var(--dim);font-size:13px}
+.readout b{font-family:"Chakra Petch";font-size:20px;font-weight:600;white-space:nowrap}
+ul.feat{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+ul.feat li{padding-left:20px;position:relative}
+ul.feat li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border:2px solid var(--c,var(--cyan));transform:rotate(45deg)}
+.c-cyan{--c:var(--cyan);color:var(--cyan)}.c-mag{--c:var(--mag);color:var(--mag)}.c-grn{--c:var(--grn);color:var(--grn)}.c-amb{--c:var(--amb);color:var(--amb)}
+.app h3 span{color:var(--c)}
+/* integration */
+.integ{background:var(--panel);border-block:1px solid var(--line)}
+.integ .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.integ p{color:var(--dim);font-size:17px;margin-top:16px}
+.hub{position:relative;aspect-ratio:1.4/1}
+.hub svg{position:absolute;inset:0;width:100%;height:100%;font-family:"Chakra Petch",sans-serif}
+/* regs */
+.regs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.reg{border-top:2px solid var(--c);padding-top:18px;display:grid;gap:8px}
+.reg p{color:var(--dim)}
+.reg b{font-family:"Chakra Petch";font-size:20px}
+/* contact */
+.contact{background:linear-gradient(180deg,var(--bg),#07111d)}
+.contact .box{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p{color:var(--dim);margin-top:14px;font-size:17px}
+.mail{font-family:"Chakra Petch";font-size:clamp(18px,2.4vw,24px);color:var(--ink);word-break:break-all}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media(max-width:900px){.hero,.integ .wrap,.contact .box{grid-template-columns:minmax(0,1fr)}.regs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.mfd{grid-template-columns:minmax(0,1fr)}nav ul{margin:0;width:100%;order:3}nav .lang{margin-left:auto}nav ul a{padding:0 10px}}
+@media(max-width:420px){.readout b{font-size:17px}}
+.sweep{animation:sweep 6s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-3deg) translateY(-4px)}to{transform:rotate(3deg) translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.sweep{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="ETD Flight, accueil">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#0e1825" stroke="#33d6f0" stroke-width="1.5"/><path d="M5 18h22" stroke="#e6eef7" stroke-width="2"/><path d="M10 18l6-8 6 8" fill="none" stroke="#e45cf0" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="18" r="2" fill="#33d6f0"/></svg>
+    ETD Flight
+  </a>
+  <ul>
+    <li><a href="#suite" data-i="t7">La suite</a></li>
+    <li><a href="#integration" data-i="t8">Intégration</a></li>
+    <li><a href="#reglementation" data-i="t9">Réglementation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="lang" id="lang" type="button" aria-label="English version">EN</button>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+  <div>
+    <h1 data-i="t0">Les outils de vol que les pilotes auraient conçus eux-mêmes.</h1>
+    <p class="lead" data-i="t1">ETD Flight réunit planification, temps de service, dégivrage et routes IFR dans une seule suite d'apps à l'allure d'un poste de pilotage tout-écran. Des données lisibles d'un coup d'œil, au sol comme en vol.</p>
+    <div class="cta">
+      <a class="btn pri" href="#suite" data-i="t2">Découvrir la suite</a>
+      <a class="btn" href="#contact" data-i="t3">Être averti du lancement</a>
+    </div>
+    <div class="status">
+      <span><i class="dot"></i data-i="t4">Bientôt sur l'App Store</span>
+      <span data-i="t5">Transport Canada et FAA</span>
+      <span data-i="t6">Conçu au Québec</span>
+    </div>
+  </div>
+  <div class="bezel" aria-label="Aperçu d'un écran principal de vol ETD Flight Day">
+    <div class="screen">
+      <svg viewBox="0 0 400 300" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3f86"/><stop offset="1" stop-color="#2f7fd6"/></linearGradient>
+          <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4f26"/><stop offset="1" stop-color="#3e2611"/></linearGradient>
+          <clipPath id="adi"><rect x="70" y="40" width="260" height="210" rx="6"/></clipPath>
+        </defs>
+        <rect width="400" height="300" fill="#000"/>
+        <g clip-path="url(#adi)">
+          <g class="sweep" style="transform-origin:200px 150px">
+            <rect x="-100" y="-200" width="600" height="352" fill="url(#sky)"/>
+            <rect x="-100" y="152" width="600" height="352" fill="url(#gnd)"/>
+            <line x1="-100" y1="152" x2="500" y2="152" stroke="#fff" stroke-width="1.6"/>
+            <g stroke="#fff" stroke-width="1.2" fill="#fff" font-size="9" text-anchor="end">
+              <line x1="180" y1="122" x2="220" y2="122"/><text x="176" y="125">5</text>
+              <line x1="170" y1="92" x2="230" y2="92"/><text x="166" y="95">10</text>
+              <line x1="180" y1="182" x2="220" y2="182"/><text x="176" y="185">5</text>
+              <line x1="170" y1="212" x2="230" y2="212"/><text x="166" y="215">10</text>
+            </g>
+          </g>
+        </g>
+        <!-- flight director + aircraft symbol -->
+        <path d="M150 158l50-14 50 14" fill="none" stroke="#e45cf0" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M130 150h45l10 10M270 150h-45l-10 10" fill="none" stroke="#000" stroke-width="7"/>
+        <path d="M130 150h45l10 10M270 150h-45l-10 10" fill="none" stroke="#ffd23a" stroke-width="3.5"/>
+        <rect x="196" y="146" width="8" height="8" fill="#ffd23a" stroke="#000"/>
+        <!-- speed tape -->
+        <rect x="14" y="40" width="50" height="210" fill="#0a0f16" opacity=".88"/>
+        <g fill="#e6eef7" font-size="11" text-anchor="end"><text x="54" y="82">260</text><text x="54" y="122">250</text><text x="54" y="202">230</text><text x="54" y="242">220</text></g>
+        <path d="M10 140h48l8 10-8 10H10z" fill="#000" stroke="#e6eef7"/><text x="54" y="155" fill="#e6eef7" font-size="15" text-anchor="end" font-weight="600">240</text>
+        <!-- alt tape -->
+        <rect x="336" y="40" width="54" height="210" fill="#0a0f16" opacity=".88"/>
+        <g fill="#e6eef7" font-size="11" text-anchor="start"><text x="350" y="82">14500</text><text x="350" y="122">14000</text><text x="350" y="202">13000</text><text x="350" y="242">12500</text></g>
+        <path d="M394 140h-50l-8 10 8 10h50z" fill="#000" stroke="#e6eef7"/><text x="346" y="155" fill="#e6eef7" font-size="14" font-weight="600">13500</text>
+        <text x="350" y="34" fill="#33d6f0" font-size="12">FL350</text>
+        <text x="14" y="34" fill="#e45cf0" font-size="12">M.74</text>
+        <!-- data strip -->
+        <rect x="0" y="262" width="400" height="38" fill="#05090f"/>
+        <line x1="0" y1="262" x2="400" y2="262" stroke="#1c2a3b"/>
+        <g font-size="10" fill="#8fa3b8"><text x="12" y="276">ETD</text><text x="112" y="276" data-i="t57">FDP RESTANT</text><text x="222" y="276">HOT</text><text x="312" y="276">ROUTE</text></g>
+        <g font-size="14" font-weight="600"><text x="12" y="293" fill="#33d6f0">14:35Z</text><text x="112" y="293" fill="#46e08a">06:42</text><text x="222" y="293" fill="#ffb84d">0:35–1:15</text><text x="312" y="293" fill="#e45cf0">CYUL–KBOS</text></g>
+      </svg>
+    </div>
+    <div class="bez-foot"><span>ETD FLIGHT DAY</span><span>PFD</span></div>
+  </div>
+</div></header>
+
+<section class="band" id="suite"><div class="wrap">
+  <div class="sec-head">
+    <h2 data-i="t10">Quatre apps, une même philosophie d'affichage</h2>
+    <p data-i="t11">Chaque outil règle un problème précis de la journée de vol. Tous partagent le même langage visuel inspiré des cockpits modernes, pour qu'on passe de l'un à l'autre sans réapprendre quoi que ce soit.</p>
+  </div>
+  <div class="mfd">
+    <article class="app c-cyan">
+      <div class="app-top"><span>MFD 1 · EFB</span><span class="tag" data-i="t12">Application principale</span></div>
+      <div class="app-body">
+        <h3><span>ETD Flight Day</span></h3>
+        <p data-i="t13">Le tableau de bord de votre journée de vol : heures prévues, équipage, état de chaque étape et accès direct aux autres outils de la suite.</p>
+        <ul class="feat"><li data-i="t14">Vue d'ensemble de la journée, étape par étape</li><li data-i="t15">Heures de départ estimées toujours à l'écran</li><li data-i="t16">Lance les calculs de temps de service et de dégivrage en un geste</li></ul>
+        <div class="readout"><div><small data-i="t17">Étapes</small><b>4</b></div><div><small>ETD</small><b>14:35Z</b></div><div><small data-i="t18">Statut</small><b style="color:var(--grn)" data-i="t19">Prêt</b></div></div>
+      </div>
+    </article>
+    <article class="app c-grn">
+      <div class="app-top"><span>MFD 2 · FDP</span><span class="tag" data-i="t20">Temps de service</span></div>
+      <div class="app-body">
+        <h3><span>Legal Till</span></h3>
+        <p data-i="t21">Jusqu'à quelle heure êtes-vous légal? Legal Till calcule votre période de service de vol maximale et le temps restant selon la réglementation applicable.</p>
+        <ul class="feat"><li data-i="t22">Règles de Transport Canada et de la FAA</li><li data-i="t23">Heure limite claire, mise à jour en direct</li><li data-i="t24">Pensé pour les retards et les changements de dernière minute</li></ul>
+        <div class="readout"><div><small data-i="t25">Début</small><b>06:15</b></div><div><small data-i="t26">Légal jusqu'à</small><b>19:45</b></div><div><small data-i="t27">Restant</small><b>06:42</b></div></div>
+      </div>
+    </article>
+    <article class="app c-amb">
+      <div class="app-top"><span>MFD 3 · HOT</span><span class="tag" data-i="t28">Dégivrage</span></div>
+      <div class="app-body">
+        <h3><span>Clean Concept</span></h3>
+        <p data-i="t29">Les temps d'efficacité (holdover times) des liquides de dégivrage et d'antigivrage, sans feuilleter les tableaux sur la rampe par −15 °C.</p>
+        <ul class="feat"><li data-i="t30">Tableaux de Transport Canada et de la FAA</li><li data-i="t31">Selon le type de liquide, la température et les précipitations</li><li data-i="t32">Lisible d'un coup d'œil, de jour comme de nuit</li></ul>
+        <div class="readout"><div><small data-i="t33">Liquide</small><b>Type IV</b></div><div><small>OAT</small><b>−8 °C</b></div><div><small>HOT</small><b>0:35–1:15</b></div></div>
+      </div>
+    </article>
+    <article class="app c-mag">
+      <div class="app-top"><span>MFD 4 · RTE</span><span class="tag" data-i="t34">Planification IFR</span></div>
+      <div class="app-body">
+        <h3><span>Preferred IFR Route</span></h3>
+        <p data-i="t35">Trouvez la route IFR préférentielle entre deux aéroports et passez-la directement dans votre planification, notamment avec ForeFlight.</p>
+        <ul class="feat"><li data-i="t36">Recherche rapide par aéroport de départ et d'arrivée</li><li data-i="t37">Conçu pour les pilotes qui planifient avec ForeFlight</li><li data-i="t38">Moins de refus de route, moins de reprogrammation</li></ul>
+        <div class="readout"><div><small data-i="t39">Départ</small><b>CYUL</b></div><div><small data-i="t40">Arrivée</small><b>KBOS</b></div><div><small>Routes</small><b>3</b></div></div>
+      </div>
+    </article>
+  </div>
+  <p style="color:var(--dim);font-size:14px;margin-top:16px" data-i="t41">Les valeurs affichées sont des exemples d'écran, pas des données opérationnelles.</p>
+</div></section>
+
+<section class="band integ" id="integration"><div class="wrap">
+  <div>
+    <h2 data-i="t42">Tout part d'ETD Flight Day</h2>
+    <p data-i="t43">Les apps fonctionnent chacune de leur côté, mais elles prennent tout leur sens ensemble. Depuis le tableau de bord d'ETD Flight Day, un bouton suffit pour vérifier votre temps de service, consulter un temps d'efficacité de dégivrage ou récupérer une route IFR.</p>
+    <p data-i="t44">Même typographie, mêmes couleurs, mêmes réflexes : comme un vrai poste de pilotage, chaque écran parle le même langage.</p>
+  </div>
+  <div class="hub">
+    <svg viewBox="0 0 420 300" role="img" aria-label="ETD Flight Day relié à Legal Till, Clean Concept et Preferred IFR Route">
+      <g stroke-width="1.5" fill="none" stroke-dasharray="4 5">
+        <path d="M210 150L80 60" stroke="#46e08a"/><path d="M210 150L340 60" stroke="#ffb84d"/><path d="M210 150L210 262" stroke="#e45cf0"/>
+      </g>
+      <g font-size="13" font-weight="600" text-anchor="middle">
+        <rect x="140" y="118" width="140" height="64" rx="10" fill="#0e1825" stroke="#33d6f0" stroke-width="2"/>
+        <text x="210" y="146" fill="#33d6f0">ETD Flight Day</text><text x="210" y="166" fill="#8fa3b8" font-size="11" font-weight="500" data-i="t45">Tableau de bord</text>
+        <rect x="14" y="30" width="132" height="54" rx="10" fill="#05090f" stroke="#46e08a"/>
+        <text x="80" y="54" fill="#46e08a">Legal Till</text><text x="80" y="72" fill="#8fa3b8" font-size="11" font-weight="500" data-i="t20">Temps de service</text>
+        <rect x="274" y="30" width="132" height="54" rx="10" fill="#05090f" stroke="#ffb84d"/>
+        <text x="340" y="54" fill="#ffb84d">Clean Concept</text><text x="340" y="72" fill="#8fa3b8" font-size="11" font-weight="500" data-i="t28">Dégivrage</text>
+        <rect x="124" y="236" width="172" height="54" rx="10" fill="#05090f" stroke="#e45cf0"/>
+        <text x="210" y="260" fill="#e45cf0">Preferred IFR Route</text><text x="210" y="278" fill="#8fa3b8" font-size="11" font-weight="500" data-i="t46">Routes IFR</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band" id="reglementation"><div class="wrap">
+  <div class="sec-head" style="margin-bottom:0">
+    <h2 data-i="t47">Pensé pour l'Amérique du Nord dès le départ</h2>
+    <p data-i="t48">Les outils réglementaires de la suite suivent les autorités canadienne et américaine au lancement.</p>
+  </div>
+  <div class="regs">
+    <div class="reg c-cyan"><b>Transport Canada</b><p data-i="t49">Limites de temps de service de vol et temps d'efficacité de dégivrage selon les règles canadiennes.</p></div>
+    <div class="reg c-mag"><b>FAA</b><p data-i="t50">Les mêmes calculs selon la réglementation américaine, pour les équipages qui volent des deux côtés de la frontière.</p></div>
+    <div class="reg c-grn"><b data-i="t51">iPhone, iPad et web</b><p data-i="t52">Distribution prévue sur l'App Store, avec une offre d'abonnement aussi accessible directement sur le web.</p></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap"><div class="box">
+  <div>
+    <h2 data-i="t53">Soyez du premier vol</h2>
+    <p data-i="t54">La suite ETD Flight arrive bientôt. Écrivez-nous pour être averti du lancement, devenir testeur ou présenter la suite à votre exploitant.</p>
+  </div>
+  <div style="display:grid;gap:14px">
+    <span class="mail">info@etdflight.com</span>
+    <a class="btn pri" href="mailto:info@etdflight.com?subject=ETD%20Flight%20%E2%80%94%20lancement" data-i="t55">Nous écrire</a>
+  </div>
+</div></div></section>
+
+<footer><div class="wrap">
+  <span>© <span id="yr">2026</span> Logiciels ETD Flight · Québec, Canada</span>
+  <span data-i="t56">Outils d'aide à la planification. Ils ne remplacent pas les documents officiels de l'exploitant ni le jugement du commandant de bord.</span>
+</div></footer>
+<script>{
+const EN={"t0": "The flight tools pilots would have designed themselves.", "t1": "ETD Flight brings planning, duty time, de-icing and IFR routes together in one suite of apps that looks and feels like a glass cockpit. Data you can read at a glance, on the ground or in the air.", "t2": "Explore the suite", "t3": "Get notified at launch", "t4": "Coming soon to the App Store", "t5": "Transport Canada and FAA", "t6": "Designed in Québec", "t7": "The suite", "t8": "Integration", "t9": "Regulations", "t10": "Four apps, one display philosophy", "t11": "Each tool solves one specific problem of the flight day. They all share the same visual language inspired by modern flight decks, so you can move from one to the next without relearning anything.", "t12": "Core app", "t13": "The dashboard for your flight day: scheduled times, crew, the status of every leg and direct access to the other tools in the suite.", "t14": "Your whole day at a glance, leg by leg", "t15": "Estimated departure times always on screen", "t16": "Launch duty-time and de-icing calculations in one tap", "t17": "Legs", "t18": "Status", "t19": "Ready", "t20": "Duty time", "t21": "How long are you legal for? Legal Till works out your maximum flight duty period and the time you have left under the applicable regulations.", "t22": "Transport Canada and FAA rules", "t23": "A clear cut-off time, updated live", "t24": "Built for delays and last-minute changes", "t25": "Start", "t26": "Legal until", "t27": "Remaining", "t28": "De-icing", "t29": "De-icing and anti-icing fluid holdover times, without flipping through tables on the ramp at −15 °C.", "t30": "Transport Canada and FAA tables", "t31": "By fluid type, temperature and precipitation", "t32": "Readable at a glance, day or night", "t33": "Fluid", "t34": "IFR planning", "t35": "Find the preferred IFR route between two airports and drop it straight into your planning, including in ForeFlight.", "t36": "Quick search by departure and arrival airport", "t37": "Built for pilots who plan with ForeFlight", "t38": "Fewer route rejections, less reprogramming", "t39": "Departure", "t40": "Arrival", "t41": "Values shown are sample screens, not operational data.", "t42": "It all starts in ETD Flight Day", "t43": "Each app works on its own, but they make the most sense together. From the ETD Flight Day dashboard, one button checks your duty time, looks up a de-icing holdover time or pulls an IFR route.", "t44": "Same type, same colours, same reflexes: like a real flight deck, every screen speaks the same language.", "t45": "Dashboard", "t46": "IFR routes", "t47": "Built for North America from day one", "t48": "At launch, the suite's regulatory tools follow both the Canadian and U.S. authorities.", "t49": "Flight duty time limits and de-icing holdover times under Canadian rules.", "t50": "The same calculations under U.S. regulations, for crews flying on both sides of the border.", "t51": "iPhone, iPad and web", "t52": "Planned for the App Store, with a subscription also available directly on the web.", "t53": "Be on the first flight", "t54": "The ETD Flight suite is coming soon. Write to us to hear about the launch, become a beta tester or bring the suite to your operator.", "t55": "Email us", "t56": "Planning aids only. They do not replace the operator's official documents or the pilot in command's judgement.", "t57": "FDP REMAIN"};
+const els=[...document.querySelectorAll('[data-i]')];
+const FR={};els.forEach(e=>FR[e.dataset.i]=e.textContent);
+const T={fr:"ETD Flight — Suite d'apps pour pilotes",en:"ETD Flight — Apps for pilots"};
+const D={fr:document.querySelector('meta[name=description]').content,en:"ETD Flight: a suite of tools for professional pilots — ETD Flight Day, Legal Till, Clean Concept and Preferred IFR Route. Designed in Québec."};
+const btn=document.getElementById('lang'),mail=document.querySelector('.contact a.btn');
+function set(l){
+  els.forEach(e=>{const k=e.dataset.i;e.textContent=(l==='en'?EN[k]:FR[k])??FR[k]});
+  document.documentElement.lang=l;document.title=T[l];
+  document.querySelector('meta[name=description]').content=D[l];
+  btn.textContent=l==='en'?'FR':'EN';
+  btn.setAttribute('aria-label',l==='en'?'Version française':'English version');
+  mail.href='mailto:info@etdflight.com?subject='+encodeURIComponent(l==='en'?'ETD Flight — launch':'ETD Flight — lancement');
+  try{localStorage.setItem('etd-lang',l)}catch(e){}
+  if(location.hash==='#en'||location.hash==='#fr')history.replaceState(null,'','#'+l);
+}
+let l=null;
+if(location.hash==='#en'||location.hash==='#fr')l=location.hash.slice(1);
+if(!l){try{l=localStorage.getItem('etd-lang')}catch(e){}}
+if(!l)l=(navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en';
+set(l);
+btn.addEventListener('click',()=>set(document.documentElement.lang==='en'?'fr':'en'));
+document.getElementById('yr').textContent=new Date().getFullYear();
+}</script>
+</body>
+</html>
