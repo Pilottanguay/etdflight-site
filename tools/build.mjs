@@ -77,6 +77,8 @@ const chip = (lang, s) => `<span class="chip ${s}">${T[lang][s]}</span>`;
 
 // ---------- frame ----------
 function page({ lang, slug, title, desc, body, current }) {
+  // Link preview: each app page shows its own app; other pages show the suite (tools/share-images.mjs).
+  const share = `${SITE}/assets/img/share-${PRODUCTS.includes(current) ? current : 'suite'}-${lang}.jpg`;
   const t = T[lang]; const other = lang === 'en' ? 'fr' : 'en';
   const menu = PRODUCTS.map((id) => `<a href="${href(lang, id + '.html')}"${current === id ? ' aria-current="page"' : ''}><span class="ic"><img class="appicon xs" src="/assets/img/app-${id}.png" alt="" width="36" height="36"></span><b translate="no">${P[id].name}</b><small>${esc(P[id][lang].short)}</small></a>`).join('\n');
   return `<!DOCTYPE html>
@@ -92,7 +94,13 @@ function page({ lang, slug, title, desc, body, current }) {
 <link rel="alternate" hreflang="x-default" href="${SITE}${href('en', slug)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}/assets/img/fd-dashboard.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${SITE}${href(lang, slug)}">
+<meta property="og:site_name" content="ETD Flight">
+<meta property="og:image" content="${share}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#00132B">
 <link rel="icon" href="/assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
