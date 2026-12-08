@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — ETD Flight</title>
+<meta name="description" content="Write to ETD Flight: questions, early access, support for Legal Till, Clean Concept, Preferred Routes and ETD Flight Day.">
+<link rel="canonical" href="https://www.etdflight.com/contact.html">
+<link rel="alternate" hreflang="en" href="https://www.etdflight.com/contact.html">
+<link rel="alternate" hreflang="fr" href="https://www.etdflight.com/fr/contact.html">
+<link rel="alternate" hreflang="x-default" href="https://www.etdflight.com/contact.html">
+<meta property="og:title" content="Contact — ETD Flight">
+<meta property="og:description" content="Write to ETD Flight: questions, early access, support for Legal Till, Clean Concept, Preferred Routes and ETD Flight Day.">
+<meta property="og:image" content="https://www.etdflight.com/assets/img/fd-dashboard.webp">
+<meta name="theme-color" content="#00132B">
+<link rel="icon" href="/assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/etd-suite-logo.png" alt="" width="135" height="96"><span>ETD Flight</span></a>
+  <nav class="nav" aria-label="Main">
+    <div class="dd">
+      <button type="button" id="products-btn" aria-expanded="false" aria-controls="products-menu">Products <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="menu" id="products-menu">
+<a href="/flight-day.html"><span class="ic"><img class="appicon xs" src="/assets/img/app-flight-day.png" alt="" width="36" height="36"></span><b>ETD Flight Day</b><small>The EFB + office portal</small></a>
+<a href="/legal-till.html"><span class="ic"><img class="appicon xs" src="/assets/img/app-legal-till.png" alt="" width="36" height="36"></span><b>Legal Till</b><small>Max FDP and legal till</small></a>
+<a href="/clean-concept.html"><span class="ic"><img class="appicon xs" src="/assets/img/app-clean-concept.png" alt="" width="36" height="36"></span><b>Clean Concept</b><small>De-icing holdover time</small></a>
+<a href="/preferred-routes.html"><span class="ic"><img class="appicon xs" src="/assets/img/app-preferred-routes.png" alt="" width="36" height="36"></span><b>Preferred Routes</b><small>IFR routes by airport pair</small></a>
+<a class="all" href="/about.html">About · ETD Flight Suite</a>
+<a class="all menu-s" href="/faq.html">FAQ</a>
+      </div>
+    </div>
+    <a class="hide-s" href="/about.html">About</a>
+    <a class="hide-s" href="/faq.html">FAQ</a>
+    <a href="/contact.html" aria-current="page">Contact</a>
+    <a class="lang" href="/fr/contact.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap contact-grid">
+  <div class="side">
+    <div class="eyebrow">Contact</div>
+    <h1>Still have a question?</h1>
+    <p class="lead">Ask it. A pilot or a dispatcher who built the apps reads every message.</p>
+    <div><p class="note">Or write directly to</p><p class="mail" id="contact-addr">support@etdflight.com</p></div>
+    <div><h3 style="font-size:17px;margin-bottom:6px">How this form works</h3><p class="note">The form does not send anything by itself and stores nothing on this site. It opens your own email app with the message ready; you press Send.</p></div>
+  </div>
+  <form class="form" id="contact-form" action="mailto:support@etdflight.com" method="post" enctype="text/plain">
+    <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="f-role">Role <span class="opt">(optional)</span></label><select id="f-role" name="role"><option value="">—</option><option value="Pilot">Pilot</option><option value="Dispatcher / flight follower">Dispatcher / flight follower</option><option value="Crew scheduling">Crew scheduling</option><option value="Operations / management">Operations / management</option><option value="Accounting / office">Accounting / office</option><option value="Other">Other</option></select></div>
+    <div class="field"><label for="f-org">Operator or company <span class="opt">(optional)</span></label><input id="f-org" name="org" autocomplete="organization"></div>
+    <div class="field"><label for="f-topic">Product</label><select id="f-topic" name="topic"><option value="general">General question</option><option value="flight-day">ETD Flight Day</option><option value="legal-till">Legal Till</option><option value="clean-concept">Clean Concept</option><option value="preferred-routes">Preferred Routes</option></select></div>
+    <div class="field"><label for="f-reason">Subject</label><select id="f-reason" name="reason"><option>Question</option><option>Early access or demo</option><option>Support</option><option>Suggestion</option><option>Partnership</option></select></div>
+    <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required placeholder="Your question, your operation, your fleet…"></textarea></div>
+    <div class="full ctas"><button class="btn pri" type="submit">Write the email</button></div>
+    <p class="status-msg" id="contact-status" role="status"></p>
+  </form>
+</div></section>
+</main>
+<aside class="disclaimer" aria-label="Decision-support aids."><div class="wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><p><b>Decision-support aids.</b> ETD Flight tools do not replace official sources (CFS, AIP, AFM, the Canadian Aviation Regulations, NAV CANADA and FAA publications, your operator's SOPs) or the judgment of the pilot-in-command and the dispatcher. You remain responsible for checking every result.</p></div></aside>
+<footer class="foot"><div class="wrap">
+  <div class="row">
+    <a href="/"><img src="/assets/img/etd-suite-logo.png" alt="ETD Flight Suite" width="62" height="44"></a>
+    <nav aria-label="Terms of Use">
+      <a href="/flight-day.html">ETD Flight Day</a>
+      <a href="/legal-till.html">Legal Till</a>
+      <a href="/clean-concept.html">Clean Concept</a>
+      <a href="/preferred-routes.html">Preferred Routes</a>
+      <a href="/about.html">About</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/terms.html">Terms of Use</a>
+      <a href="/privacy.html#en">Privacy Policy</a>
+      <a href="/fr/contact.html" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+  <small>© <span id="yr">2026</span> Logiciels ETD Flight · Québec, Canada · Photos: Unsplash</small>
+</div></footer>
+</body>
+</html>
