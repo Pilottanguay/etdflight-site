@@ -1,12 +1,15 @@
 // Builds every page of www.etdflight.com, in English (root) and French (/fr/).
 //   node tools/build.mjs
 // Edit the text here, never the generated .html files (privacy.html excepted: it is written by hand).
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://etdflight.com';
+// Version of the stylesheet and script, so browsers fetch the new ones after each publish.
+const ASSET_V = createHash('sha1').update(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'site.css'))).update(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'site.js'))).digest('hex').slice(0, 8);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------- icons ----------
@@ -95,8 +98,8 @@ function page({ lang, slug, title, desc, body, current }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
-<script src="/assets/site.js" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=${ASSET_V}">
+<script src="/assets/site.js?v=${ASSET_V}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">${t.skip}</a>
