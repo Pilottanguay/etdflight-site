@@ -78,7 +78,7 @@ const chip = (lang, s) => `<span class="chip ${s}">${T[lang][s]}</span>`;
 // ---------- frame ----------
 function page({ lang, slug, title, desc, body, current }) {
   const t = T[lang]; const other = lang === 'en' ? 'fr' : 'en';
-  const menu = PRODUCTS.map((id) => `<a href="${href(lang, id + '.html')}"${current === id ? ' aria-current="page"' : ''}><span class="ic"><img class="appicon xs" src="/assets/img/app-${id}.png" alt="" width="36" height="36"></span><b>${P[id].name}</b><small>${esc(P[id][lang].short)}</small></a>`).join('\n');
+  const menu = PRODUCTS.map((id) => `<a href="${href(lang, id + '.html')}"${current === id ? ' aria-current="page"' : ''}><span class="ic"><img class="appicon xs" src="/assets/img/app-${id}.png" alt="" width="36" height="36"></span><b translate="no">${P[id].name}</b><small>${esc(P[id][lang].short)}</small></a>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -104,7 +104,7 @@ function page({ lang, slug, title, desc, body, current }) {
 <body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="${href(lang, 'index.html')}"><img src="/assets/img/etd-suite-logo.png" alt="" width="135" height="96"><span>ETD Flight</span></a>
+  <a class="brand" href="${href(lang, 'index.html')}"><img src="/assets/img/etd-suite-logo.png" alt="" width="135" height="96"><span translate="no">ETD Flight</span></a>
   <nav class="nav" aria-label="${t.menu}">
     <div class="dd">
       <button type="button" id="products-btn" aria-expanded="false" aria-controls="products-menu"${PRODUCTS.includes(current) ? ' aria-current="page"' : ''}>${t.products} ${ic.chev}</button>
@@ -117,7 +117,7 @@ ${menu}
     <a class="hide-s" href="${href(lang, 'about.html')}"${current === 'about' ? ' aria-current="page"' : ''}>${t.about}</a>
     <a class="hide-s" href="${href(lang, 'faq.html')}"${current === 'faq' ? ' aria-current="page"' : ''}>${t.faq}</a>
     <a href="${href(lang, 'contact.html')}"${current === 'contact' ? ' aria-current="page"' : ''}>${t.contact}</a>
-    <a class="lang" href="${href(other, slug)}" hreflang="${other}" lang="${other}" aria-label="${t.switchLabel}">${t.switchShort}</a>
+    <a class="lang" translate="no" href="${href(other, slug)}" hreflang="${other}" lang="${other}" aria-label="${t.switchLabel}">${t.switchShort}</a>
   </nav>
 </div></header>
 <main id="main">
@@ -228,7 +228,7 @@ function stage(lang) {
       <span class="sp">${esc(c.text)}</span>
       <span class="btn pri">${c.cta}</span>
     </span>
-    ${c.first ? `<span class="sicons">${PRODUCTS.map((id) => `<span class="si"><img src="/assets/img/app-${id}.png" alt="" width="96" height="96"><b>${P[id].name}</b></span>`).join('')}</span>` : c.screen ? `<span class="sscr ${c.screen[1]}"><img src="/assets/img/${c.screen[0]}.webp" alt="" ${k === 0 ? '' : 'loading="lazy"'} decoding="async"></span>` : `<span class="sicons one"><span class="si"><img src="/assets/img/app-${c.id}.png" alt="" width="96" height="96"></span></span>`}
+    ${c.first ? `<span class="sicons">${PRODUCTS.map((id) => `<span class="si"><img src="/assets/img/app-${id}.png" alt="" width="96" height="96"><b translate="no">${P[id].name}</b></span>`).join('')}</span>` : c.screen ? `<span class="sscr ${c.screen[1]}"><img src="/assets/img/${c.screen[0]}.webp" alt="" ${k === 0 ? '' : 'loading="lazy"'} decoding="async"></span>` : `<span class="sicons one"><span class="si"><img src="/assets/img/app-${c.id}.png" alt="" width="96" height="96"></span></span>`}
   </a>
 </article>`).join('\n');
   const dots = cards.map((c, k) => `<button type="button" class="sdot" data-k="${k}" aria-label="${k + 1} ${s.of} ${n}"${k === 0 ? ' aria-current="true"' : ''}></button>`).join('');
@@ -269,7 +269,7 @@ function cards(lang, here) {
   const t = T[lang];
   return `<div class="cards">\n` + PRODUCTS.map((id) => `<a class="card${id === here ? ' here' : ''}" href="${href(lang, id + '.html')}">
   <div class="row"><img class="appicon sm" src="/assets/img/app-${id}.png" alt="" width="44" height="44">${chip(lang, P[id].status)}</div>
-  <h3>${P[id].name}</h3>
+  <h3 translate="no">${P[id].name}</h3>
   <p>${esc(P[id][lang].line)}</p>
   <span class="more">${t.learn}</span>
 </a>`).join('\n') + '\n</div>';
@@ -374,7 +374,7 @@ function suiteSection(lang) {
   const card = (id, extra = '') => `<a class="card${extra}" href="${href(lang, id + '.html')}">
   ${extra ? '' : `<span class="cph"><img src="/assets/img/${PH[id]}.webp" alt="" loading="lazy" decoding="async"></span>`}
   <div class="row"><img class="appicon sm" src="/assets/img/app-${id}.png" alt="" width="44" height="44">${chip(lang, P[id].status)}</div>
-  <h3>${P[id].name}</h3>
+  <h3 translate="no">${P[id].name}</h3>
   <p>${esc(P[id][lang].line)}</p>
   <p class="repl">${esc(h.replaces[id])}</p>
   <span class="more">${t.learn}</span>
@@ -425,7 +425,7 @@ const ABOUT = {
   },
   fr: {
     title: 'À propos d’ETD Flight — notre histoire et notre objectif', desc: 'ETD Flight est une entreprise canadienne créée par des gens qui travaillent dans l’aviation depuis près de 20 ans : régulateurs de vol, spécialistes des opérations aériennes et pilotes.',
-    eyebrow: 'À propos d’ETD Flight', h1: 'Conçu par des gens qui régulent et qui volent.',
+    eyebrow: 'À propos d’ETD Flight', h1: 'Conçu par des régulateurs de vol et des pilotes.',
     lead: 'ETD Flight est une entreprise canadienne créée par des gens qui travaillent dans l’industrie aéronautique depuis près de 20 ans.',
     storyH: 'Notre histoire',
     story: ['Des régulateurs de vol, des spécialistes des opérations aériennes et des pilotes ont participé à la création de nos outils. Nous avons bâti des rotations d’équipage, autorisé des vols et nous les avons pilotés. Nous avons fait le calcul du temps de service au bout d’une longue journée, planifié des routes entre le Canada et les États-Unis et nous les sommes fait modifier par l’ATC, et nous avons été sur l’aire de trafic les matins d’hiver où chaque minute de temps d’efficacité compte.', 'Nous construisons les outils que nous aurions voulu avoir ces jours-là.'],
@@ -445,7 +445,7 @@ function about(lang) {
     <p class="lead">${a.lead}</p>
     <div class="facts"><span>· ${a.where}</span></div>
   </div>
-  <div class="sicons about-icons">${PRODUCTS.map((id) => `<a class="si" href="${href(lang, id + '.html')}"><img src="/assets/img/app-${id}.png" alt="" width="96" height="96"><b>${P[id].name}</b></a>`).join('')}</div>
+  <div class="sicons about-icons">${PRODUCTS.map((id) => `<a class="si" href="${href(lang, id + '.html')}"><img src="/assets/img/app-${id}.png" alt="" width="96" height="96"><b translate="no">${P[id].name}</b></a>`).join('')}</div>
 </div></section>
 <section class="band"><div class="wrap story">
   <div><h2>${a.storyH}</h2>${a.story.map((p) => `<p class="lead">${p}</p>`).join('')}</div>
@@ -745,7 +745,7 @@ function qslider(lang, list) {
 }
 function others(lang, here) {
   const q = QSL[lang];
-  return `<section class="others"><div class="wrap"><span class="eyebrow">${q.others}</span><div class="orow">${PRODUCTS.filter((id) => id !== here).map((id) => `<a href="${href(lang, id + '.html')}"><img class="appicon" src="/assets/img/app-${id}.png" alt="" width="48" height="48"><span><b>${P[id].name}</b><small>${esc(P[id][lang].short)}</small></span></a>`).join('')}<a href="${href(lang, 'about.html')}"><img class="appicon" src="/assets/img/etd-suite-logo.png" alt="" width="48" height="48" style="object-fit:contain;padding:4px"><span><b>ETD Flight Suite</b><small>${T[lang].about}</small></span></a></div></div></section>`;
+  return `<section class="others"><div class="wrap"><span class="eyebrow">${q.others}</span><div class="orow">${PRODUCTS.filter((id) => id !== here).map((id) => `<a href="${href(lang, id + '.html')}"><img class="appicon" src="/assets/img/app-${id}.png" alt="" width="48" height="48"><span><b translate="no">${P[id].name}</b><small>${esc(P[id][lang].short)}</small></span></a>`).join('')}<a href="${href(lang, 'about.html')}"><img class="appicon" src="/assets/img/etd-suite-logo.png" alt="" width="48" height="48" style="object-fit:contain;padding:4px"><span><b>ETD Flight Suite</b><small>${T[lang].about}</small></span></a></div></div></section>`;
 }
 
 function product(lang, id) {
