@@ -406,3 +406,8 @@ footer.foot small{color:var(--dim2);font-size:14px}
 @media(max-width:900px){.orow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.orow{grid-template-columns:minmax(0,1fr)}}
 .cbtn:disabled{opacity:.35;cursor:default}
+
+/* figures: no browser margin, centred in their box */
+figure,.fig{margin:0}
+.fig{min-width:0;max-width:100%}
+.qslide .fig{justify-self:center}
