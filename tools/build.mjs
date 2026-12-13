@@ -121,7 +121,7 @@ ${head}</head>
 <body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="${href(lang, 'index.html')}"><img src="/assets/img/etd-suite-logo.svg" alt="" width="134" height="96"><span translate="no">ETD Flight</span></a>
+  <a class="brand" href="${href(lang, 'index.html')}" aria-label="${t.home} · ETD Flight"><img src="/assets/img/etd-suite-logo.svg" alt="" width="134" height="96"></a>
   <nav class="nav" aria-label="${t.menu}">
     <div class="dd">
       <button type="button" id="products-btn" aria-expanded="false" aria-controls="products-menu"${PRODUCTS.includes(current) ? ' aria-current="page"' : ''}>${t.products} ${ic.chev}</button>

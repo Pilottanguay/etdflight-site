@@ -41,7 +41,7 @@ p{margin:0}
 .top{position:sticky;top:0;z-index:20;background:rgba(0,19,43,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
 .top .wrap{display:flex;align-items:center;gap:8px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;margin-right:auto;min-height:48px}
-.brand img{height:46px;width:auto}
+.brand img{height:50px;width:auto}
 .brand span{font-size:18px;letter-spacing:-.01em}
 .nav{display:flex;align-items:center;gap:4px}
 .nav>a,.nav>.dd>button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:8px;color:#C9D6E6;text-decoration:none;font:500 15px var(--sans);background:none;border:0;cursor:pointer}
@@ -410,7 +410,8 @@ figure,.fig{margin:0}
 @keyframes h3in{from{opacity:0;transform:translateY(14px)}}
 .h3-on .h3-ui{position:absolute;inset:0;padding-top:96px;padding-bottom:34px;align-content:stretch;grid-template-rows:1fr auto;pointer-events:none}
 .h3-on .h3-ui::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,15,35,.88) 0%,rgba(0,15,35,.66) 30%,rgba(0,15,35,0) 52%),linear-gradient(0deg,rgba(0,15,35,.7) 0%,rgba(0,15,35,0) 22%)}
-.h3-on .h3-copy{align-self:center;pointer-events:auto}
+.h3-on .h3-copy{align-self:center;pointer-events:none}
+.h3-on .h3-copy a,.h3-on .h3-copy button{pointer-events:auto}
 .h3-on .h3-nav{pointer-events:auto}
 .h3-on.h3-scroll .h3-hint{display:block}
 .h3-on .h3-card{display:grid}

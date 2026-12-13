@@ -146,7 +146,7 @@ export async function start({ canvas, sky, state, version }) {
   const board = new fx.FlapBoard({ cols: 11 });
   const boardHome = new THREE.Vector3(0, jetTop + 1.55 + board.size.h / 2, 0.3);
   // over the chart, high and big enough to read from up there: above Sherbrooke, or above Albany on narrow screens
-  const boardChartWide = new THREE.Vector3(24, 20, -36), boardChartNarrow = new THREE.Vector3(-30, 14, 4);
+  const boardChartWide = new THREE.Vector3(26, 12, -24), boardChartNarrow = new THREE.Vector3(-30, 14, 4);
   board.group.position.copy(boardHome);
   scene.add(board.group);
   const ring = fx.makeRing(6.7, 0.16);
