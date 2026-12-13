@@ -228,9 +228,9 @@ const PH_BAND = { 'flight-day': 'ph-hero-cockpit', 'legal-till': 'ph-legal-till'
 // Scroll, the app buttons, the cards or the arrow keys pick the app; the jet changes with it.
 const HERO = {
   en: { label: 'ETD Flight Suite and its four apps', tabs: 'Choose an app', open: 'Open the page →', hint: 'Scroll to fly through the apps', story: 'Our story →', apps: '4 apps',
-    slogan: 'Always one tool short?', inside: 'Scroll to see what’s inside.' },
+    slogan: 'Always one tool short?', inside: 'Scroll to see what’s inside.', load: 'Preflight check' },
   fr: { label: 'ETD Flight Suite et ses quatre apps', tabs: 'Choisir une app', open: 'Ouvrir la page →', hint: 'Faites défiler pour passer d’une app à l’autre', story: 'Notre histoire →', apps: '4 apps',
-    slogan: 'Il vous manque toujours un outil?', inside: 'Faites défiler pour voir ce qu’il y a dedans.' },
+    slogan: 'Il vous manque toujours un outil?', inside: 'Faites défiler pour voir ce qu’il y a dedans.', load: 'Vérification prévol' },
 };
 const HERO_SHOT = { 'flight-day': ['fd-dashboard', 'tab'], 'legal-till': ['lt-01-result', 'phone'], 'clean-concept': ['cc-01-result', 'phone'], 'preferred-routes': ['pr-route-3d', 'tab'] };
 function hero(lang) {
@@ -267,6 +267,7 @@ function hero(lang) {
   <img class="h3-poster" src="/assets/hero/poster.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
   <div class="h3-back" aria-hidden="true"></div>
   <canvas class="h3-gl" aria-hidden="true"></canvas>
+  <div class="h3-load" aria-hidden="true"><img src="/assets/img/etd-suite-logo.svg" alt="" width="268" height="192"><span class="h3-load-trail"><i></i></span><span class="h3-load-txt">${s.load}</span></div>
   <div class="h3-front" aria-hidden="true">
     ${cards}
   </div>

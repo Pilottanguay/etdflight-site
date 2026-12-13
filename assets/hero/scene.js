@@ -440,10 +440,11 @@ export async function start({ canvas, sky, state, version }) {
   }
 
   // ---------- loop, paused when the hero is off screen ----------
-  let last = performance.now(), lastChanged = -1, slow = 0, frames = 0, statT = 0, statN = 0;
+  let warmRun = 0, bestDt = 1e9, last = performance.now(), lastChanged = -1, slow = 0, frames = 0, statT = 0, statN = 0;
   function frame(now) {
     requestAnimationFrame(frame);
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const raw = now - last;
+    const dt = Math.min(0.05, raw / 1000); last = now;
     if (!state.visible || document.hidden) return;
     if (state.reduced) {
       // still scene: draw only when something changed
@@ -452,6 +453,15 @@ export async function start({ canvas, sky, state, version }) {
       update(0); frames++;
       render();
       if (frames > 3) document.documentElement.dataset.heroReady = '1';
+      return;
+    }
+    if (state.hold) {
+      // behind the opening logo: draw, but keep the clock at zero until frames come at a steady pace
+      update(0); render(); frames++;
+      // steady = several frames in a row close to the fastest one seen, whatever the device's pace
+      if (frames > 3) bestDt = Math.min(bestDt, raw);
+      warmRun = frames > 3 && raw < bestDt * 1.6 + 4 ? warmRun + 1 : 0;
+      if (warmRun >= 6 && frames > 12 && state.onWarm) state.onWarm();
       return;
     }
     update(dt); render(); frames++;

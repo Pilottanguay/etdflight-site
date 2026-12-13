@@ -29,6 +29,8 @@ function init(sec) {
     lite: matchMedia('(max-width: 760px), (pointer: coarse)').matches,
     at: poster && params.has('at') ? parseFloat(params.get('at')) : null,
     changed: 1,
+    // the opening waits behind the logo until the scene runs smoothly
+    hold: !(reducedQ.matches || poster), onWarm: null,
   };
 
   sec.classList.add('h3-on');
@@ -219,7 +221,18 @@ function init(sec) {
   const cardsIn = () => sec.classList.add('h3-cards-in');
 
   // ---------- 3D ----------
-  let started = false;
+  let started = false, gone = false;
+  const shownAt = performance.now();
+  function go() {
+    if (gone) return;
+    // keep the logo up for a moment, so it reads as an opening rather than a flash
+    const wait = Math.max(0, 1500 - (performance.now() - shownAt));
+    if (wait > 0) { setTimeout(go, wait); return; }
+    gone = true;
+    state.hold = false; state.onWarm = null;
+    sec.classList.add('h3-go');
+    if (state.active === 0 && !state.reduced) setTimeout(cardsIn, 6600); else cardsIn();
+  }
   function hasWebGL2() {
     try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
   }
@@ -231,7 +244,11 @@ function init(sec) {
       .then((m) => m.start({ canvas: sec.querySelector('.h3-gl'), sky: sec.querySelector('.h3-sky'), state, version: V }))
       .then(() => {
         sec.classList.add('h3-ready');
-        if (state.active === 0 && !state.reduced) setTimeout(cardsIn, 6600); else cardsIn();
+        if (!state.hold) go();
+        else {
+          state.onWarm = go;
+          setTimeout(go, 4500);
+        }
       })
       .catch((err) => { sec.classList.add('h3-no3d'); cardsIn(); console.error(err); });
   }
