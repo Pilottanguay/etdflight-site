@@ -83,9 +83,17 @@ function profile(geometry, bins = 96) {
     data[i * 4 + 2] = Math.max(0.01, hw[i]);
     data[i * 4 + 3] = 1;
   }
-  const tex = new THREE.DataTexture(data, bins, 1, THREE.RGBAFormat, THREE.FloatType);
-  tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.needsUpdate = true;
+  const tex = halfTexture(data, bins);
   return { tex, z0: bb.min.z, z1: bb.max.z };
+}
+
+// Half-float data texture: unlike full floats, every WebGL 2 device (iPhone included) can filter it smoothly.
+function halfTexture(data, width) {
+  const h = new Uint16Array(data.length);
+  for (let i = 0; i < data.length; i++) h[i] = THREE.DataUtils.toHalfFloat(data[i]);
+  const tex = new THREE.DataTexture(h, width, 1, THREE.RGBAFormat, THREE.HalfFloatType);
+  tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.needsUpdate = true;
+  return tex;
 }
 
 // Wing leading edge along the span: furthest-forward z for each |x|.
@@ -104,8 +112,7 @@ function leadingEdge(geometry, bins = 64) {
   for (let i = 0; i < bins; i++) for (let k = -3; k <= 3; k++) { const j = i + k; if (j >= 0 && j < bins) le[i] = Math.max(le[i], raw[j]); }
   const data = new Float32Array(bins * 4);
   for (let i = 0; i < bins; i++) data[i * 4] = le[i];
-  const tex = new THREE.DataTexture(data, bins, 1, THREE.RGBAFormat, THREE.FloatType);
-  tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.needsUpdate = true;
+  const tex = halfTexture(data, bins);
   return { tex, maxX };
 }
 

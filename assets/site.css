@@ -477,6 +477,16 @@ figure,.fig{margin:0}
   .h3c-top b{font-size:14px}
   .h3c-line,.h3c-shot,.h3c-shot.icons{display:none}
 }
+/* touch screens: a hand shows the sideways swipe once, until the visitor has swiped */
+.h3-swipe{display:none}
+.h3-on.h3-swiping .h3-swipe{position:absolute;left:var(--hx,50%);top:var(--hy,60%);z-index:7;display:grid;justify-items:center;gap:10px;pointer-events:none;transform:translate(-50%,-30%);animation:h3s-fade 5.2s ease forwards}
+.h3-swipe svg{overflow:visible;animation:h3s-move 2.4s cubic-bezier(.45,0,.3,1) 2;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+.h3-swipe path{fill:#fff;stroke:#0b2a52;stroke-width:1.6;stroke-linejoin:round}
+.h3-swipe .h3-tap{fill:rgba(143,210,255,.35);stroke:rgba(143,210,255,.9);stroke-width:1.2;transform-origin:17px 9px;animation:h3s-tap 2.4s ease 2}
+.h3-swipe span{font:600 12px var(--sans);letter-spacing:.02em;color:#fff;padding:6px 12px;border-radius:999px;background:rgba(4,22,48,.72);border:1px solid rgba(160,200,255,.3);white-space:nowrap}
+@keyframes h3s-move{0%,12%{transform:translateX(46px)}55%,70%{transform:translateX(-46px) rotate(-8deg)}100%{transform:translateX(46px)}}
+@keyframes h3s-tap{0%,8%{opacity:0;transform:scale(.4)}14%,55%{opacity:1;transform:scale(1)}66%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes h3s-fade{0%{opacity:0}8%,88%{opacity:1}100%{opacity:0}}
 /* on phones the finger turns the cards sideways; up and down still scroll the page */
 .h3-on .h3-pin{touch-action:pan-y}
 @media(prefers-reduced-motion:reduce){.h3-load *{animation:none!important;opacity:1!important;transform:none!important}.h3-on .h3-panel:not([hidden]){animation:none}.h3-poster{transition:none}}

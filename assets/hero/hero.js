@@ -122,6 +122,8 @@ function init(sec) {
     const dt = Math.max(1, e.timeStamp - drag.lastT);
     drag.v = 0.7 * drag.v + 0.3 * ((e.clientX - drag.lastX) / dt);
     drag.lastX = e.clientX; drag.lastT = e.timeStamp;
+    if (hintT0) stopHint();
+    try { localStorage.setItem('etd-h3-swiped', '1'); } catch {}
     rotTarget = drag.rot0 - dx / (rx * 1.1);
     rot = rotTarget;
     placeCards();
@@ -188,9 +190,10 @@ function init(sec) {
   ro.observe(pin); ro.observe(copy);
 
   function placeCards() {
+    const r = rot + hintOffset(performance.now());
     for (let k = 0; k < n; k++) {
       const c = cards[k];
-      const a = ((k - rot) / n) * Math.PI * 2;
+      const a = ((k - r) / n) * Math.PI * 2;
       const depth = Math.cos(a);
       const t = (depth + 1) / 2;
       const x = state.cx + Math.sin(a) * rx;
@@ -214,11 +217,36 @@ function init(sec) {
     const d = rotTarget - rot;
     rot = Math.abs(d) < 0.0005 ? rotTarget : rot + d * (1 - Math.exp(-dt * 4.2));
     placeCards();
-    if (rot !== rotTarget) kick();
+    if (rot !== rotTarget || hintT0) kick();
   }
 
   // ---------- the cards come in once the opening shot has pulled back from the tail ----------
-  const cardsIn = () => sec.classList.add('h3-cards-in');
+  const cardsIn = () => { if (!sec.classList.contains('h3-cards-in')) { sec.classList.add('h3-cards-in'); setTimeout(showHint, 1400); } };
+
+  // ---------- touch screens: show the swipe once, with the cards following the hand ----------
+  const touch = matchMedia('(pointer: coarse)').matches;
+  let hintT0 = 0;
+  function showHint() {
+    if (!touch || state.reduced || poster || drag) return;
+    try { if (localStorage.getItem('etd-h3-swiped')) return; } catch {}
+    const f = cards[state.active].getBoundingClientRect(), p = pin.getBoundingClientRect();
+    sec.style.setProperty('--hx', (f.left + f.width / 2 - p.left).toFixed(0) + 'px');
+    sec.style.setProperty('--hy', (f.top + f.height * 0.35 - p.top).toFixed(0) + 'px');
+    sec.classList.add('h3-swiping');
+    hintT0 = performance.now();
+    kick();
+    setTimeout(stopHint, 5200);
+  }
+  function stopHint() { hintT0 = 0; sec.classList.remove('h3-swiping'); kick(); }
+  // the cards lean with the hand (same timing as the CSS animation: two 2.4 s strokes)
+  function hintOffset(now) {
+    if (!hintT0) return 0;
+    const u = (now - hintT0) / 2400;
+    if (u >= 2) return 0;
+    const f = u % 1;
+    const k = f < 0.12 ? 0 : f < 0.55 ? (f - 0.12) / 0.43 : f < 0.7 ? 1 : 1 - (f - 0.7) / 0.3;
+    return 0.3 * (k * k * (3 - 2 * k));
+  }
 
   // ---------- 3D ----------
   let started = false, gone = false;

@@ -228,9 +228,9 @@ const PH_BAND = { 'flight-day': 'ph-hero-cockpit', 'legal-till': 'ph-legal-till'
 // Scroll, the app buttons, the cards or the arrow keys pick the app; the jet changes with it.
 const HERO = {
   en: { label: 'ETD Flight Suite and its four apps', tabs: 'Choose an app', open: 'Open the page →', hint: 'Scroll to fly through the apps', story: 'Our story →', apps: '4 apps',
-    slogan: 'Always one tool short?', inside: 'Scroll to see what’s inside.', load: 'Preflight check' },
+    slogan: 'Always one tool short?', inside: 'Scroll to see what’s inside.', load: 'Preflight check', swipe: 'Swipe to turn the cards' },
   fr: { label: 'ETD Flight Suite et ses quatre apps', tabs: 'Choisir une app', open: 'Ouvrir la page →', hint: 'Faites défiler pour passer d’une app à l’autre', story: 'Notre histoire →', apps: '4 apps',
-    slogan: 'Il vous manque toujours un outil?', inside: 'Faites défiler pour voir ce qu’il y a dedans.', load: 'Vérification prévol' },
+    slogan: 'Il vous manque toujours un outil?', inside: 'Faites défiler pour voir ce qu’il y a dedans.', load: 'Vérification prévol', swipe: 'Glissez pour tourner les cartes' },
 };
 const HERO_SHOT = { 'flight-day': ['fd-dashboard', 'tab'], 'legal-till': ['lt-01-result', 'phone'], 'clean-concept': ['cc-01-result', 'phone'], 'preferred-routes': ['pr-route-3d', 'tab'] };
 function hero(lang) {
@@ -268,6 +268,7 @@ function hero(lang) {
   <div class="h3-back" aria-hidden="true"></div>
   <canvas class="h3-gl" aria-hidden="true"></canvas>
   <div class="h3-load" aria-hidden="true"><img src="/assets/img/etd-suite-logo.svg" alt="" width="268" height="192"><span class="h3-load-trail"><i></i></span><span class="h3-load-txt">${s.load}</span></div>
+  <div class="h3-swipe" aria-hidden="true"><svg viewBox="0 0 48 56" width="46" height="54"><circle class="h3-tap" cx="17" cy="9" r="8"/><path d="M17 6.5a3.6 3.6 0 0 1 3.6 3.6v14.2l1.1-.3a3.4 3.4 0 0 1 6.3.9 3.4 3.4 0 0 1 5.9 1.4 3.4 3.4 0 0 1 6.1 2.1v9.4c0 7.2-5.1 12.7-12 12.7h-3.6c-3.4 0-6.6-1.6-8.6-4.4l-7.6-10.4a3.4 3.4 0 0 1 5-4.6l4.2 3.6V10.1A3.6 3.6 0 0 1 17 6.5z"/></svg><span>${s.swipe}</span></div>
   <div class="h3-front" aria-hidden="true">
     ${cards}
   </div>
