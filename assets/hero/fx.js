@@ -160,10 +160,10 @@ export function makeRing(radius = 6.6, width = 0.16) {
   geo.rotateX(-Math.PI / 2);
   const mat = glowBlend(new THREE.ShaderMaterial({
     uniforms: { uFill: { value: 1 }, uOpacity: { value: 0 }, uR: { value: radius }, uW: { value: width },
-      uCol: { value: new THREE.Color('#58c4ff') }, uWarn: { value: new THREE.Color('#ffae3d') } },
+      uCol: { value: new THREE.Color('#58c4ff') }, uWarn: { value: new THREE.Color('#ffc83d') }, uRed: { value: new THREE.Color('#ff2e22') }, uAlarm: { value: 0 } },
     vertexShader: `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: `
-      uniform float uFill, uOpacity, uR, uW; uniform vec3 uCol, uWarn; varying vec3 vP;
+      uniform float uFill, uOpacity, uR, uW, uAlarm; uniform vec3 uCol, uWarn, uRed; varying vec3 vP;
       void main(){
         float a = atan(vP.x, vP.z);
         float f = fract(-a / 6.2831853);
@@ -172,8 +172,9 @@ export function makeRing(radius = 6.6, width = 0.16) {
         float on = step(f, uFill);
         float head = on * exp(-(uFill - f) * 55.0);
         float tick = smoothstep(0.93, 1.0, cos(f * 6.2831853 * 24.0)) * 0.6;
-        vec3 col = mix(uWarn, uCol, smoothstep(0.08, 0.28, uFill));
-        float i = on * (1.1 + head * 5.0) + (1.0 - on) * 0.1 + tick * (0.25 + on * 0.5);
+        // blue while there is time, yellow in the last third, red at the end
+        vec3 col = uFill > 0.3 ? mix(uWarn, uCol, smoothstep(0.3, 0.5, uFill)) : mix(uRed, uWarn, smoothstep(0.06, 0.3, uFill));
+        float i = on * (1.1 + head * 5.0) + (1.0 - on) * (0.1 + uAlarm * 0.9) + tick * (0.25 + on * 0.5);
         gl_FragColor = vec4(col * i * core * uOpacity, 0.0);
       }`,
     side: THREE.DoubleSide,
@@ -650,3 +651,22 @@ export function makeSkyBodies() {
   return { group, update };
 }
 const lerpN = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
+
+// ---------- Legal Till: the inside of the ring lights up red once the duty day has run out ----------
+export function makeAlarmDisc(radius = 6.6) {
+  const geo = new THREE.CircleGeometry(radius, 96);
+  geo.rotateX(-Math.PI / 2);
+  const mat = glowBlend(new THREE.ShaderMaterial({
+    uniforms: { uI: { value: 0 }, uR: { value: radius }, uCol: { value: new THREE.Color('#ff2414') } },
+    vertexShader: `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `uniform float uI, uR; uniform vec3 uCol; varying vec3 vP;
+      void main(){
+        float r = length(vP.xz) / uR;
+        float a = (0.28 + 0.72 * (1.0 - r * r)) * smoothstep(1.0, 0.9, r);
+        gl_FragColor = vec4(uCol * a * uI * 0.9, 0.0);
+      }`,
+  }));
+  const disc = glow(new THREE.Mesh(geo, mat));
+  disc.renderOrder = 1;
+  return disc;
+}

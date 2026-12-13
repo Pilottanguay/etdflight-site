@@ -61,6 +61,9 @@ function dayPalette(out, t) {
 }
 const blankPalette = () => palette({ top: '#000', mid: '#000', hor: '#000', low: '#000', az: 0, el: 45, keyCol: '#000', keyInt: 0, sky: '#000', ground: '#000', hemi: 0, env: 0, box: 0, exposure: 1, shadow: 0 });
 
+// the two ends of the duty day, to fade from night back to dawn when the loop starts again
+const DAY_END = dayPalette(blankPalette(), 1), DAY_START = dayPalette(blankPalette(), 0);
+
 // ---------- camera of each scene: azimuth from the nose towards the left wing, elevation, what to frame ----------
 const VIEWS = [
   { az: 34, el: 7, target: new THREE.Vector3(0, 2.75, 0.2), w: 11, h: 8.4, fov: 30 },
@@ -151,6 +154,13 @@ export async function start({ canvas, sky, state, version }) {
   scene.add(board.group);
   const ring = fx.makeRing(6.7, 0.16);
   ring.position.y = 1.05;
+  const alarm = fx.makeAlarmDisc(6.55);
+  alarm.position.y = 0.03;
+  scene.add(alarm);
+  // red wash under the jet when the duty day has run out (kept in the scene so shaders never recompile)
+  const alarmLight = new THREE.PointLight(0xff2414, 0, 10, 1.6);
+  alarmLight.position.set(0, 0.35, 0);
+  scene.add(alarmLight);
   scene.add(ring);
   const snow = fx.makeSnow(lite ? 1800 : 7000);
   scene.add(snow);
@@ -233,7 +243,7 @@ export async function start({ canvas, sky, state, version }) {
   const P = blankPalette(), Pday = blankPalette();
   const camState = { az: VIEWS[0].az, el: VIEWS[0].el, target: VIEWS[0].target.clone() };
   const tmpV = new THREE.Vector3(), tmpQ = new THREE.Quaternion(), idQ = new THREE.Quaternion(), flightQ = new THREE.Quaternion(), m4 = new THREE.Matrix4();
-  let px = 0, py = 0, skyCss = '', vcx = state.cx, vcy = state.cy;
+  let px = 0, py = 0, skyCss = '', vcx = state.cx, vcy = state.cy, moonFade = 1;
   const nozzle = new THREE.Vector3(), aim = new THREE.Vector3();
   const sunDir = new THREE.Vector3(), moonDir = new THREE.Vector3(), lightA = new THREE.Vector3(), lightB = new THREE.Vector3(), yawQ = new THREE.Quaternion();
   const dirAzEl = (v, az, el) => v.set(Math.sin(az * DEG) * Math.cos(el * DEG), Math.sin(el * DEG), Math.cos(az * DEG) * Math.cos(el * DEG));
@@ -249,15 +259,19 @@ export async function start({ canvas, sky, state, version }) {
     const sum = e.reduce((a, b) => a + b, 0) || 1;
     const n = e.map((x) => x / sum);
 
-    // Legal Till: the day, and the ring emptying with it
-    const tod = smooth(clamp(tau[1] / 13));
+    // Legal Till, in a loop: the day goes by and the ring empties (blue, yellow, red); once it is empty
+    // the inside of the ring lights up red; then night gives way to the next dawn and the ring fills again
+    const DAY = 24, c2 = tau[1] % DAY;
+    const reset = smooth(clamp((c2 - 20) / 3.5));
+    const tod = smooth(clamp(c2 / 13));
     dayPalette(Pday, tod);
+    if (reset > 0) mixPalette(Pday, [[DAY_END, 1 - reset], [DAY_START, reset]]);
     // the sun climbs from the left of the jet, arcs over it and sets on the right;
     // as it goes down, the moon comes up where the sun rose
     const look = VIEWS[1].az + 180;
     const sT = clamp(tod / 0.86);
     const sunAz = look + lerp(17, -11, sT), sunEl = 11 * Math.sin(Math.PI * sT) - 0.6;
-    const mT = smooth(clamp((tau[1] - 10.4) / 7));
+    const mT = smooth(clamp((c2 - 10.4) / 7));
     const moonAz = look + lerp(16, 11, mT), moonEl = lerp(-2, 8.5, mT);
     dirAzEl(sunDir, sunAz, sunEl); dirAzEl(moonDir, moonAz, moonEl);
     // the light comes from whichever is up, steeper than it looks so the shadows stay on the ramp
@@ -268,8 +282,17 @@ export async function start({ canvas, sky, state, version }) {
     const handover = smooth((1.5 - sunEl) / 3);
     Pday.key.copy(lightA).lerp(lightB, handover).normalize();
     Pday.shadow *= 1 - 0.85 * Math.sin(Math.PI * handover);
-    ring.material.uniforms.uFill.value = 1 - 0.93 * tod;
+    const fillDay = 1 - smooth(clamp(c2 / 15));
+    const fill = Math.max(fillDay, reset);
+    const alarmOn = smooth(clamp((0.1 - fillDay) / 0.1)) * (1 - reset) * e[1];
+    const pulse = state.reduced ? 1 : 0.82 + 0.18 * Math.sin(t * 2.6);
+    ring.material.uniforms.uFill.value = fill;
     ring.material.uniforms.uOpacity.value = e[1];
+    ring.material.uniforms.uAlarm.value = alarmOn * pulse;
+    alarm.material.uniforms.uI.value = alarmOn * pulse;
+    alarm.visible = alarmOn > 0.002;
+    alarmLight.intensity = lite ? 0 : alarmOn * pulse * 7;
+    moonFade = 1 - reset;
 
     // Clean Concept: snow, Type I, Type IV, holdover running
     const t3 = tau[2];
@@ -398,7 +421,7 @@ export async function start({ canvas, sky, state, version }) {
     vcx += (state.cx - vcx) * k; vcy += (cyGoal - vcy) * k;
     camera.setViewOffset(state.w, state.h, state.w / 2 - vcx, state.h / 2 - vcy, state.w, state.h);
     camera.lookAt(camState.target);
-    bodies.update(camera.position, sunDir, Pday.keyCol, e[1] * smooth((sunEl + 1) / 2.5), moonDir, e[1] * smooth((moonEl + 1.5) / 2.5), smooth(sunEl / 9));
+    bodies.update(camera.position, sunDir, Pday.keyCol, e[1] * smooth((sunEl + 1) / 2.5), moonDir, e[1] * moonFade * smooth((moonEl + 1.5) / 2.5), smooth(sunEl / 9));
     // on the ramp the board stands upright facing the camera; over the chart it also tips back towards it
     yawQ.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, Math.atan2(camera.position.x - board.group.position.x, camera.position.z - board.group.position.z));
     board.group.quaternion.slerpQuaternions(yawQ, camera.quaternion, overChart ? 1 : 0);
