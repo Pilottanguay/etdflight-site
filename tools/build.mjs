@@ -1,7 +1,7 @@
 // Builds every page of www.etdflight.com, in English (root) and French (/fr/).
 //   node tools/build.mjs
 // Edit the text here, never the generated .html files (privacy.html excepted: it is written by hand).
-import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +10,14 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://etdflight.com';
 // Version of the stylesheet and script, so browsers fetch the new ones after each publish.
 const ASSET_V = createHash('sha1').update(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'site.css'))).update(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'site.js'))).digest('hex').slice(0, 8);
+// Version of the hero scripts (assets/hero/), passed to every module they load.
+const HERO_DIR = join(ROOT, 'assets', 'hero');
+const HERO_V = (() => { const h = createHash('sha1'); for (const f of readdirSync(HERO_DIR).filter((f) => f.endsWith('.js')).sort()) h.update(readFileSync(join(HERO_DIR, f))); return h.digest('hex').slice(0, 8); })();
+const THREE_DIR = '/assets/vendor/three-0.187.0';
+const HERO_HEAD = `<script type="importmap">{"imports":{"three":"${THREE_DIR}/three.module.js","three/addons/":"${THREE_DIR}/addons/"}}</script>
+<link rel="modulepreload" href="/assets/hero/hero.js?v=${HERO_V}">
+<script type="module" src="/assets/hero/hero.js?v=${HERO_V}"></script>
+`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------- icons ----------
@@ -50,7 +58,7 @@ const T = {
     talk: 'Talk to us',
     disclaimerB: 'Decision-support aids.',
     disclaimer: "ETD Flight tools do not replace official sources (CFS, AIP, AFM, the Canadian Aviation Regulations, NAV CANADA and FAA publications, your operator's SOPs) or the judgment of the pilot-in-command and the dispatcher. You remain responsible for checking every result.",
-    rights: 'Logiciels ETD Flight · Québec, Canada', photos: 'Photos: Unsplash',
+    rights: 'Logiciels ETD Flight · Québec, Canada', photos: 'Photos: Unsplash', model: '3D model: <a href="https://sketchfab.com/3d-models/bombardier-challenger-300-final-2aa5c1d1004940909f13b184b02ea612" rel="noopener">Challenger 300</a> by SnowCrow, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, recoloured',
     question: 'Question', open: 'Open',
     screen: 'Real screen, demo data',
     phTitle: 'SCREENSHOT TO COME',
@@ -64,7 +72,7 @@ const T = {
     talk: 'Nous écrire',
     disclaimerB: "Outils d'aide à la décision.",
     disclaimer: "Les outils ETD Flight ne remplacent pas les sources officielles (CFS, AIP, AFM, Règlement de l'aviation canadien, publications de NAV CANADA et de la FAA, SOP de votre exploitant) ni le jugement du commandant de bord et du régulateur de vol. Vous restez responsable de vérifier chaque résultat.",
-    rights: 'Logiciels ETD Flight · Québec, Canada', photos: 'Photos : Unsplash',
+    rights: 'Logiciels ETD Flight · Québec, Canada', photos: 'Photos : Unsplash', model: 'Modèle 3D : <a href="https://sketchfab.com/3d-models/bombardier-challenger-300-final-2aa5c1d1004940909f13b184b02ea612" rel="noopener">Challenger 300</a> par SnowCrow, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, couleurs modifiées',
     question: 'Question', open: 'Ouvrir',
     screen: 'Écran réel, données de démonstration',
     phTitle: 'CAPTURE À VENIR',
@@ -76,7 +84,7 @@ const href = (lang, slug) => (lang === 'fr' ? '/fr/' : '/') + (slug === 'index.h
 const chip = (lang, s) => `<span class="chip ${s}">${T[lang][s]}</span>`;
 
 // ---------- frame ----------
-function page({ lang, slug, title, desc, body, current }) {
+function page({ lang, slug, title, desc, body, current, head = '' }) {
   // Link preview: each app page shows its own app; other pages show the suite (tools/share-images.mjs).
   const share = `${SITE}/assets/img/share-${PRODUCTS.includes(current) ? current : 'suite'}-${lang}.jpg`;
   const t = T[lang]; const other = lang === 'en' ? 'fr' : 'en';
@@ -103,16 +111,17 @@ function page({ lang, slug, title, desc, body, current }) {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#00132B">
 <link rel="icon" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=${ASSET_V}">
 <script src="/assets/site.js?v=${ASSET_V}" defer></script>
-</head>
+${head}</head>
 <body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="${href(lang, 'index.html')}"><img src="/assets/img/etd-suite-logo.png" alt="" width="135" height="96"><span translate="no">ETD Flight</span></a>
+  <a class="brand" href="${href(lang, 'index.html')}"><img src="/assets/img/etd-suite-logo.svg" alt="" width="134" height="96"><span translate="no">ETD Flight</span></a>
   <nav class="nav" aria-label="${t.menu}">
     <div class="dd">
       <button type="button" id="products-btn" aria-expanded="false" aria-controls="products-menu"${PRODUCTS.includes(current) ? ' aria-current="page"' : ''}>${t.products} ${ic.chev}</button>
@@ -134,7 +143,7 @@ ${body}
 <aside class="disclaimer" aria-label="${t.disclaimerB}"><div class="wrap">${ic.warn}<p><b>${t.disclaimerB}</b> ${t.disclaimer}</p></div></aside>
 <footer class="foot"><div class="wrap">
   <div class="row">
-    <a href="${href(lang, 'index.html')}"><img src="/assets/img/etd-suite-logo.png" alt="ETD Flight Suite" width="62" height="44"></a>
+    <a href="${href(lang, 'index.html')}"><img src="/assets/img/etd-suite-logo.svg" alt="ETD Flight Suite" width="62" height="45"></a>
     <nav aria-label="${t.terms}">
       ${PRODUCTS.map((id) => `<a href="${href(lang, id + '.html')}">${P[id].name}</a>`).join('\n      ')}
       <a href="${href(lang, 'about.html')}">${t.about}</a>
@@ -145,7 +154,7 @@ ${body}
       <a href="${href(other, slug)}" hreflang="${other}" lang="${other}">${t.switchTo}</a>
     </nav>
   </div>
-  <small>© <span id="yr">2026</span> ${t.rights} · ${t.photos}</small>
+  <small>© <span id="yr">2026</span> ${t.rights} · ${t.photos} · ${t.model}</small>
 </div></footer>
 </body>
 </html>
@@ -215,37 +224,66 @@ const PH = { 'flight-day': 'ph-flight-day', 'legal-till': 'ph-legal-till', 'clea
 const PH_HERO = { 'flight-day': 'ph-flight-day', 'legal-till': 'ph-legal-till-night', 'clean-concept': 'ph-clean-concept', 'preferred-routes': 'ph-preferred-routes' };
 const PH_BAND = { 'flight-day': 'ph-hero-cockpit', 'legal-till': 'ph-legal-till', 'clean-concept': 'ph-deicing', 'preferred-routes': 'ph-glass-cockpit' };
 
-// Home: five cards in a ring. The front card sits in the middle, the next ones hide partly behind it.
-const STAGE = {
-  en: { label: 'ETD Flight Suite', prev: 'Previous card', next: 'Next card', of: 'of', open: 'Open the page →', suiteCta: 'Our story →', efb: 'The EFB', tool: 'Everyday tool', hint: 'Click a card on the side, or swipe, to turn the cards.' },
-  fr: { label: 'ETD Flight Suite', prev: 'Carte précédente', next: 'Carte suivante', of: 'sur', open: 'Ouvrir la page →', suiteCta: 'Notre histoire →', efb: 'L’EFB', tool: 'Outil du quotidien', hint: 'Cliquez sur une carte de côté, ou glissez, pour faire tourner les cartes.' },
+// Home hero: the jet in the middle, the four apps orbiting it as cards (assets/hero/).
+// Scroll, the app buttons, the cards or the arrow keys pick the app; the jet changes with it.
+const HERO = {
+  en: { label: 'ETD Flight Suite and its four apps', tabs: 'Choose an app', open: 'Open the page →', hint: 'Scroll to fly through the apps', story: 'Our story →', apps: '4 apps',
+    slogan: 'Always one tool short?', inside: 'Scroll to see what’s inside.' },
+  fr: { label: 'ETD Flight Suite et ses quatre apps', tabs: 'Choisir une app', open: 'Ouvrir la page →', hint: 'Faites défiler pour passer d’une app à l’autre', story: 'Notre histoire →', apps: '4 apps',
+    slogan: 'Il vous manque toujours un outil?', inside: 'Faites défiler pour voir ce qu’il y a dedans.' },
 };
-function stage(lang) {
-  const h = HOME[lang]; const s = STAGE[lang];
-  const SCR = { 'flight-day': ['fd-dashboard', 'tab'], 'legal-till': ['lt-01-result', 'phone'], 'clean-concept': ['cc-01-result', 'phone'], 'preferred-routes': ['pr-route-3d', 'tab'] };
-  const cards = [
-    { href: href(lang, 'about.html'), photo: 'ph-hero-cockpit', eyebrow: h.eyebrow, title: h.h1, text: h.lead, cta: s.suiteCta, chipHtml: '', first: true, screen: null },
-    ...PRODUCTS.map((id) => ({ href: href(lang, id + '.html'), photo: PH_HERO[id] === 'ph-legal-till-night' ? 'ph-legal-till' : PH_HERO[id], eyebrow: `${id === 'flight-day' ? s.efb : s.tool} · ${P[id].name}`, title: PROD[id][lang].h1, text: P[id][lang].line, cta: s.open, chipHtml: chip(lang, P[id].status), screen: SCR[id], id })),
-  ];
-  const n = cards.length;
-  const items = cards.map((c, k) => `<article class="scard${c.first ? ' first' : ''}" data-k="${k}" data-name="${esc(c.id ? P[c.id].name : 'ETD Flight Suite')}" data-pos="${k === 0 ? 0 : (k <= 2 ? k : k - n)}" role="group" aria-roledescription="slide" aria-label="${k + 1} ${s.of} ${n}" style="--ph:url(/assets/img/${c.photo}.webp)">
-  <a class="slink" href="${c.href}"${k === 0 ? '' : ' tabindex="-1"'}>
-    <span class="stxt">
-      <span class="shead">${c.id ? `<img class="appicon" src="/assets/img/app-${c.id}.png" alt="" width="64" height="64">` : ''}<span class="eyebrow">${esc(c.eyebrow)}</span>${c.chipHtml}</span>
-      ${k === 0 ? `<h1>${c.title}</h1>` : `<span class="h">${c.title}</span>`}
-      <span class="sp">${esc(c.text)}</span>
-      <span class="btn pri">${c.cta}</span>
-    </span>
-    ${c.first ? `<span class="sicons">${PRODUCTS.map((id) => `<span class="si"><img src="/assets/img/app-${id}.png" alt="" width="96" height="96"><b translate="no">${P[id].name}</b></span>`).join('')}</span>` : c.screen ? `<span class="sscr ${c.screen[1]}"><img src="/assets/img/${c.screen[0]}.webp" alt="" ${k === 0 ? '' : 'loading="lazy"'} decoding="async"></span>` : `<span class="sicons one"><span class="si"><img src="/assets/img/app-${c.id}.png" alt="" width="96" height="96"></span></span>`}
-  </a>
-</article>`).join('\n');
-  const dots = cards.map((c, k) => `<button type="button" class="sdot" data-k="${k}" aria-label="${k + 1} ${s.of} ${n}"${k === 0 ? ' aria-current="true"' : ''}></button>`).join('');
-  return `<section class="stage-sec" aria-roledescription="carousel" aria-label="${s.label}">
-<div class="stage">
-${items}
+const HERO_SHOT = { 'flight-day': ['fd-dashboard', 'tab'], 'legal-till': ['lt-01-result', 'phone'], 'clean-concept': ['cc-01-result', 'phone'], 'preferred-routes': ['pr-route-3d', 'tab'] };
+function hero(lang) {
+  const h = HOME[lang]; const s = HERO[lang];
+  // first: the suite itself, opened by the camera pulling back from the tail of the jet
+  const suitePanel = `<article class="h3-panel" id="h3p-suite" role="tabpanel" aria-labelledby="h3t-suite" tabindex="-1">
+      <h2>${esc(s.slogan)}</h2>
+      <p class="h3-hook">${esc(s.inside)}</p>
+      <p class="h3-desc">${esc(h.lead)}</p>
+      <a class="btn pri" href="${href(lang, 'about.html')}">${s.story}</a>
+    </article>`;
+  const suiteTab = `<button type="button" role="tab" id="h3t-suite" aria-controls="h3p-suite" aria-selected="true"><img class="h3-suite-ic" src="/assets/img/etd-suite-logo.svg" alt="" width="28" height="28"><span translate="no">ETD Flight Suite</span></button>`;
+  const suiteCard = `<a class="h3-card" href="${href(lang, 'about.html')}" data-k="0" tabindex="-1" aria-hidden="true">
+      <span class="h3c-top"><img class="h3-suite-ic" src="/assets/img/etd-suite-logo.svg" alt="" width="44" height="44"><span><b translate="no">ETD Flight Suite</b><span class="chip live">${s.apps}</span></span></span>
+      <span class="h3c-line">${esc(h.suiteH)}</span>
+      <span class="h3c-shot icons">${PRODUCTS.map((id) => `<img src="/assets/img/app-${id}.png" alt="" width="56" height="56">`).join('')}</span>
+    </a>`;
+  const panels = PRODUCTS.map((id, k) => `<article class="h3-panel" id="h3p-${id}" role="tabpanel" aria-labelledby="h3t-${id}" tabindex="-1">
+      <div class="h3-meta"><img class="appicon" src="/assets/img/app-${id}.png" alt="" width="52" height="52"><span class="eyebrow">${esc(PROD[id][lang].eyebrow)}</span>${chip(lang, P[id].status)}</div>
+      <h2 translate="no">${P[id].name}</h2>
+      <p class="h3-hook">${esc(PROD[id][lang].h1)}</p>
+      <p class="h3-desc">${esc(P[id][lang].line)}</p>
+      <a class="btn pri" href="${href(lang, id + '.html')}">${s.open}</a>
+    </article>`).join('\n    ');
+  const tabs = suiteTab + PRODUCTS.map((id, k) => `<button type="button" role="tab" id="h3t-${id}" aria-controls="h3p-${id}" aria-selected="false" tabindex="-1"><img src="/assets/img/app-${id}.png" alt="" width="28" height="28"><span translate="no">${P[id].name}</span></button>`).join('');
+  const cards = suiteCard + '\n    ' + PRODUCTS.map((id, k) => `<a class="h3-card" href="${href(lang, id + '.html')}" data-k="${k + 1}" tabindex="-1" aria-hidden="true">
+      <span class="h3c-top"><img src="/assets/img/app-${id}.png" alt="" width="44" height="44"><span><b translate="no">${P[id].name}</b>${chip(lang, P[id].status)}</span></span>
+      <span class="h3c-line">${esc(PROD[id][lang].h1)}</span>
+      <span class="h3c-shot ${HERO_SHOT[id][1]}"><img src="/assets/img/${HERO_SHOT[id][0]}.webp" alt="" loading="lazy" decoding="async"></span>
+    </a>`).join('\n    ');
+  return `<section class="hero3d" aria-label="${s.label}" tabindex="-1" data-v="${HERO_V}">
+<div class="h3-pin">
+  <div class="h3-sky" aria-hidden="true"></div>
+  <img class="h3-poster" src="/assets/hero/poster.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+  <div class="h3-back" aria-hidden="true"></div>
+  <canvas class="h3-gl" aria-hidden="true"></canvas>
+  <div class="h3-front" aria-hidden="true">
+    ${cards}
+  </div>
+  <div class="h3-ui">
+    <div class="h3-copy">
+      <h1>${h.h1}</h1>
+      <div class="h3-panels">
+    ${suitePanel}
+    ${panels}
+      </div>
+    </div>
+    <div class="h3-nav">
+      <div class="h3-tabs" role="tablist" aria-label="${s.tabs}">${tabs}</div>
+      <p class="h3-hint" aria-hidden="true">${s.hint}</p>
+    </div>
+  </div>
 </div>
-<div class="sctl"><button type="button" class="cbtn sprev" aria-label="${s.prev}">←</button><div class="sdots">${dots}</div><button type="button" class="cbtn snext" aria-label="${s.next}">→</button></div>
-<p class="shint">${s.hint}</p>
 </section>`;
 }
 
@@ -413,8 +451,8 @@ ${tools}
 
 function home(lang) {
   const h = HOME[lang];
-  const body = `<div class="home-stage">${stage(lang)}</div>`;
-  return page({ lang, slug: 'index.html', title: h.title, desc: h.desc, body, current: 'home' });
+  const body = `${hero(lang)}\n${suiteSection(lang)}`;
+  return page({ lang, slug: 'index.html', title: h.title, desc: h.desc, body, current: 'home', head: HERO_HEAD });
 }
 
 // ---------- about ----------
@@ -753,7 +791,7 @@ function qslider(lang, list) {
 }
 function others(lang, here) {
   const q = QSL[lang];
-  return `<section class="others"><div class="wrap"><span class="eyebrow">${q.others}</span><div class="orow">${PRODUCTS.filter((id) => id !== here).map((id) => `<a href="${href(lang, id + '.html')}"><img class="appicon" src="/assets/img/app-${id}.png" alt="" width="48" height="48"><span><b translate="no">${P[id].name}</b><small>${esc(P[id][lang].short)}</small></span></a>`).join('')}<a href="${href(lang, 'about.html')}"><img class="appicon" src="/assets/img/etd-suite-logo.png" alt="" width="48" height="48" style="object-fit:contain;padding:4px"><span><b>ETD Flight Suite</b><small>${T[lang].about}</small></span></a></div></div></section>`;
+  return `<section class="others"><div class="wrap"><span class="eyebrow">${q.others}</span><div class="orow">${PRODUCTS.filter((id) => id !== here).map((id) => `<a href="${href(lang, id + '.html')}"><img class="appicon" src="/assets/img/app-${id}.png" alt="" width="48" height="48"><span><b translate="no">${P[id].name}</b><small>${esc(P[id][lang].short)}</small></span></a>`).join('')}<a href="${href(lang, 'about.html')}"><img class="appicon" src="/assets/img/etd-suite-logo.svg" alt="" width="48" height="48" style="object-fit:contain;padding:4px"><span><b>ETD Flight Suite</b><small>${T[lang].about}</small></span></a></div></div></section>`;
 }
 
 function product(lang, id) {

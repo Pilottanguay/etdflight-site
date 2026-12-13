@@ -262,76 +262,28 @@ footer.foot small{color:var(--dim2);font-size:14px}
 .closer .box{position:relative;overflow:hidden;isolation:isolate}
 .closer .box::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,37,71,.96) 0%,rgba(10,37,71,.85) 55%,rgba(10,37,71,.55) 100%),var(--ph) center/cover}
 
-/* home: ring of five cards */
-.stage-sec{position:relative;overflow:hidden;padding:clamp(24px,4vw,48px) 0 clamp(28px,4vw,44px);background:radial-gradient(90% 70% at 50% 0%,#0b3266 0%,rgba(2,26,59,0) 70%)}
-.stage{position:relative;height:clamp(580px,47vw,650px);perspective:1800px}
-.scard{--x:0%;--s:1;--r:0deg;--z:1;--o:1;--b:1;position:absolute;top:50%;left:50%;width:min(940px,74vw);height:clamp(540px,43vw,600px);border-radius:26px;overflow:hidden;
-  transform:translate(-50%,-50%) translateX(var(--x)) scale(var(--s)) rotateY(var(--r));z-index:var(--z);opacity:var(--o);filter:brightness(var(--b));
-  transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s;box-shadow:0 40px 90px -30px rgba(0,0,0,.85);border:1px solid rgba(125,187,255,.25);
-  background:linear-gradient(90deg,rgba(2,19,43,.95) 0%,rgba(2,19,43,.82) 42%,rgba(2,19,43,.25) 100%),var(--ph) center/cover #021A3B}
-.scard[data-pos="0"]{--z:5;border-color:rgba(125,187,255,.6)}
-.scard[data-pos="1"]{--x:34%;--s:.8;--r:-20deg;--z:4;--b:.5}
-.scard[data-pos="-1"]{--x:-34%;--s:.8;--r:20deg;--z:4;--b:.5}
-.scard[data-pos="2"]{--x:52%;--s:.64;--r:-28deg;--z:3;--b:.35;--o:.9}
-.scard[data-pos="-2"]{--x:-52%;--s:.64;--r:28deg;--z:3;--b:.35;--o:.9}
-.scard:not([data-pos="0"]){cursor:pointer}
-.scard[data-pos="1"]:hover,.scard[data-pos="-1"]:hover{--b:.8}
-.slink{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:24px;padding:clamp(24px,4vw,56px);color:var(--ink);text-decoration:none}
-.scard:not([data-pos="0"]) .slink{pointer-events:none}
-.stxt{display:grid;gap:16px;justify-items:start;max-width:34em}
-.stxt h1,.stxt .h{font-family:var(--cond);font-size:clamp(34px,3.6vw,52px);font-weight:700;line-height:1.02;text-wrap:balance;text-transform:none}
-.stxt .sp{color:#D3DEEB;font-size:clamp(16px,1.3vw,18px)}
-.stxt .btn{pointer-events:none}
-.sscr{justify-self:center;align-self:center;display:block;border-radius:14px;overflow:hidden;border:5px solid #13294a;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);background:#000}
-.sscr.tab{width:100%}.sscr.phone{width:min(240px,100%);border-radius:24px}
-.sscr img{width:100%;height:auto}
-.sctl{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:6px}
 .sdots{display:flex;gap:8px}
 .sdot{width:12px;height:12px;border-radius:50%;border:0;background:#3A5D88;cursor:pointer;padding:0;position:relative}
 .sdot::after{content:"";position:absolute;inset:-16px}
 .sdot[aria-current="true"]{background:var(--acc);width:30px;border-radius:6px}
-.shint{text-align:center;color:var(--dim2);font-size:14px;margin-top:10px}
-@media(max-width:900px){.slink{grid-template-columns:minmax(0,1fr)}.sscr.tab{width:86%;justify-self:start}.sscr.phone{width:150px;justify-self:start}
-  .scard[data-pos="1"]{--x:46%}.scard[data-pos="-1"]{--x:-46%}.scard[data-pos="2"],.scard[data-pos="-2"]{--o:0}}
-@media(max-width:560px){.stage{height:600px}.scard{height:560px;width:84vw}.sscr{display:none}.stxt h1,.stxt .h{font-size:30px}
-  .scard[data-pos="1"]{--x:50%;--s:.86;--r:-10deg}.scard[data-pos="-1"]{--x:-50%;--s:.86;--r:10deg}.scard::after{bottom:14px;font-size:13px}}
-@media(prefers-reduced-motion:reduce){.scard{transition:none}}
-.scard::after{content:attr(data-name);position:absolute;bottom:22px;padding:8px 14px;border-radius:999px;background:rgba(2,19,43,.85);border:1px solid var(--acc);color:#fff;font:600 15px var(--sans);opacity:0;transition:opacity .4s;white-space:nowrap}
-.scard[data-pos="1"]::after,.scard[data-pos="2"]::after{right:22px;opacity:1}
-.scard[data-pos="-1"]::after,.scard[data-pos="-2"]::after{left:22px;opacity:1}
-.scard:not([data-pos="0"]) .stxt{opacity:.12;transition:opacity .5s}
-.scard[data-pos="0"] .stxt{opacity:1;transition:opacity .5s .2s}
 
 /* app icons */
 .appicon{display:block;border-radius:22%;flex:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.7);background:#0b1220;-webkit-user-drag:none}
 .appicon.sm{width:44px;height:44px}.appicon.xs{width:36px;height:36px}.appicon.xxs{width:22px;height:22px;border-radius:24%;display:inline-block;vertical-align:middle;box-shadow:none}
 .menu a .ic{border:0;background:none;width:36px;height:36px}
 .q .go .appicon{width:28px;height:28px}
-.shead{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
-.shead .appicon{width:64px;height:64px}
-.shead .eyebrow{font-size:14px}
 .sicons{display:grid;grid-template-columns:repeat(2,auto);gap:18px 22px;justify-self:center;align-self:center}
 .sicons .si{display:grid;justify-items:center;gap:8px;text-align:center;font:600 15px var(--sans)}
 .sicons .si img{width:clamp(84px,8vw,112px);height:auto;border-radius:22%;box-shadow:0 18px 40px -14px rgba(0,0,0,.85)}
 .sicons.one .si img{width:clamp(130px,13vw,180px)}
 .eyebrow{font-family:var(--mono);font-weight:600;letter-spacing:.14em}
 .chip{font-family:var(--mono);font-weight:600;letter-spacing:.08em;font-size:13px}
-.stage{touch-action:pan-y}
-.scard img{-webkit-user-drag:none;user-select:none}
 @media(max-width:900px){
-  .slink{align-content:center;gap:18px}
-  .sscr.tab{width:min(560px,92%);max-height:230px}.sscr.tab img{height:230px;object-fit:cover;object-position:top left}
-  .sscr.phone{width:150px;max-height:230px}.sscr.phone img{height:230px;object-fit:cover;object-position:top}
   .sicons{grid-template-columns:repeat(4,auto);justify-self:start;gap:12px}.sicons .si img{width:64px}.sicons .si b{font-size:12px}
   .sicons.one .si img{width:96px}
-  .shead .appicon{width:52px;height:52px}
 }
-@media(max-width:560px){.sicons .si b{display:none}.sicons .si img{width:52px}.shead .appicon{width:44px;height:44px}}
-@media(max-width:900px) and (min-width:561px){.stage{height:700px}.scard{height:640px}}
-@media(max-width:900px){.sscr.tab{max-height:200px}.sscr.tab img{height:200px}.sscr.phone{max-height:210px}.sscr.phone img{height:210px}}
+@media(max-width:560px){.sicons .si b{display:none}.sicons .si img{width:52px}}
 
-/* home: only the ring of cards, one screen */
-.home-stage .stage-sec{min-height:calc(100svh - 69px);display:grid;align-content:center}
 .menu .menu-s{display:none}
 @media(max-width:640px){.menu .menu-s{display:block}}
 
@@ -411,3 +363,107 @@ footer.foot small{color:var(--dim2);font-size:14px}
 figure,.fig{margin:0}
 .fig{min-width:0;max-width:100%}
 .qslide .fig{justify-self:center}
+
+/* home hero: the jet and the four apps (assets/hero/) */
+.hero3d{position:relative;background:#00132B;outline:none}
+.h3-pin{position:relative;min-height:calc(100svh - 69px);overflow:hidden;isolation:isolate;display:grid}
+.h3-sky{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,var(--sky-top,#01060f) 0%,var(--sky-mid,#061833) 46%,var(--sky-hor,#163457) 64%,var(--sky-low,#050f1f) 100%)}
+.h3-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 50%;z-index:1;transition:opacity 1.2s ease}
+.h3-ready .h3-poster{opacity:0}
+/* with the script, the still image is only for browsers without WebGL; the scene fades in over the night sky */
+.h3-on .h3-poster{display:none}
+.h3-on.h3-no3d .h3-poster{display:block}
+.h3-on .h3-gl{opacity:0;transition:opacity 1.4s ease}
+.h3-on.h3-ready .h3-gl{opacity:1}
+.h3-back,.h3-front{position:absolute;inset:0;pointer-events:none}
+.h3-back{z-index:2}.h3-gl{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}.h3-front{z-index:4}
+.h3-card{display:none}
+.h3-ui{position:relative;z-index:5;display:grid;align-content:center;gap:28px;padding:110px max(24px,calc((100vw - 1200px)/2 + 24px)) 40px}
+.h3-copy{display:grid;gap:10px;max-width:520px}
+.h3-copy>.eyebrow{margin:0}
+.h3-copy h1{font:600 clamp(19px,1.5vw,23px)/1.25 var(--cond);color:var(--dim);max-width:26em;text-wrap:balance}
+.h3-panels{display:grid;gap:26px;margin-top:14px}
+.h3-panel{display:grid;gap:14px;justify-items:start;outline:none}
+.h3-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
+.h3-meta .appicon{width:52px;height:52px}
+.h3-meta .eyebrow{font-size:13px}
+.h3-panel h2{font-size:clamp(44px,5.4vw,80px);line-height:.95}
+#h3p-suite h2{font-size:clamp(34px,3.6vw,54px);line-height:1;max-width:12em;text-wrap:balance}
+.h3-hook{font:600 clamp(21px,1.9vw,27px)/1.2 var(--cond);color:#fff;max-width:20em;text-wrap:balance}
+.h3-desc{color:#C9D6E6;max-width:30em}
+.h3-panel .btn{margin-top:6px}
+.h3-nav{display:grid;gap:10px;justify-items:start}
+.h3-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.h3-tabs [role=tab]{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 16px 6px 7px;border-radius:999px;border:1px solid rgba(160,200,255,.22);background:rgba(4,22,48,.55);color:var(--dim);font:600 15px var(--sans);cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .3s,border-color .3s,color .3s}
+.h3-tabs [role=tab] img{width:30px;height:30px;border-radius:24%}
+.h3-tabs [role=tab]:hover{color:#fff;border-color:rgba(160,200,255,.5)}
+.h3-tabs [role=tab][aria-selected=true]{color:#fff;background:rgba(40,110,190,.42);border-color:rgba(140,205,255,.85);box-shadow:0 0 0 1px rgba(140,205,255,.25),0 10px 30px -12px rgba(70,170,255,.6)}
+.h3-hint{display:none;color:var(--dim2);font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+
+/* with the script: the hero stays in place while the page scrolls through the four apps */
+.h3-on{margin-top:-69px}
+.h3-on .h3-pin{position:sticky;top:0;height:100svh;min-height:520px}
+.h3-on.h3-scroll{height:500svh}
+.h3-on .h3-panel[hidden]{display:none}
+.h3-on .h3-panel:not([hidden]){animation:h3in .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes h3in{from{opacity:0;transform:translateY(14px)}}
+.h3-on .h3-ui{position:absolute;inset:0;padding-top:96px;padding-bottom:34px;align-content:stretch;grid-template-rows:1fr auto;pointer-events:none}
+.h3-on .h3-ui::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,15,35,.88) 0%,rgba(0,15,35,.66) 30%,rgba(0,15,35,0) 52%),linear-gradient(0deg,rgba(0,15,35,.7) 0%,rgba(0,15,35,0) 22%)}
+.h3-on .h3-copy{align-self:center;pointer-events:auto}
+.h3-on .h3-nav{pointer-events:auto}
+.h3-on.h3-scroll .h3-hint{display:block}
+.h3-on .h3-card{display:grid}
+
+/* the cards: frosted glass, placed by hero.js */
+.h3-card{position:absolute;left:0;top:0;width:236px;gap:10px;padding:12px 12px 14px;border-radius:18px;color:var(--ink);text-decoration:none;pointer-events:auto;cursor:pointer;
+  background:linear-gradient(155deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 55%,rgba(255,255,255,.08));border:1px solid rgba(200,228,255,.3);
+  box-shadow:0 30px 60px -28px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.22);-webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35);
+  filter:blur(var(--blur,0px));will-change:transform,opacity;transform-origin:50% 50%}
+.h3-card.is-front{border-color:rgba(160,215,255,.7);box-shadow:0 34px 70px -26px rgba(0,0,0,.9),0 0 0 1px rgba(140,205,255,.18),inset 0 1px 0 rgba(255,255,255,.3)}
+.h3-card:focus-visible{outline:2px solid var(--acc)}
+.h3c-top{display:flex;align-items:center;gap:10px}
+.h3c-top img{width:44px;height:44px;border-radius:24%;box-shadow:0 6px 16px -6px rgba(0,0,0,.7)}
+.h3c-top>span{display:grid;gap:4px;justify-items:start}
+.h3c-top b{font:700 17px/1.1 var(--cond);letter-spacing:.01em}
+.h3c-top .chip{font-size:10px;padding:4px 7px}
+.h3c-line{font:600 15px/1.25 var(--cond);color:#E3ECF7;text-wrap:balance}
+.h3c-shot{display:block;height:118px;border-radius:10px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.12)}
+.h3c-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;-webkit-user-drag:none}
+.h3c-shot.phone img{object-position:50% 12%}
+.h3c-shot.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-content:center;padding:0 10px;background:linear-gradient(160deg,#0b2a52,#021a3b)}
+.h3c-shot.icons img{width:100%;height:auto;aspect-ratio:1;border-radius:24%;object-fit:cover;box-shadow:0 8px 18px -8px rgba(0,0,0,.8)}
+.h3-suite-ic{object-fit:contain;background:#021a3b;padding:3px}
+/* the app cards come into orbit once the camera has pulled back from the tail */
+.h3-on .h3-front,.h3-on .h3-back{opacity:0;transition:opacity 1.6s ease}
+.h3-cards-in .h3-front,.h3-cards-in .h3-back{opacity:1}
+
+@media(max-width:899px){
+  .h3-on .h3-ui{padding:84px 18px 16px;grid-template-rows:1fr auto auto}
+  .h3-on .h3-ui::before{background:linear-gradient(0deg,rgba(0,15,35,.95) 0%,rgba(0,15,35,.85) 34%,rgba(0,15,35,0) 58%)}
+  .h3-on .h3-copy{align-self:end;gap:6px;max-width:none}
+  .h3-copy h1{font-size:15px;color:var(--dim2)}
+  .h3-copy>.eyebrow{display:none}
+  .h3-panels{margin-top:6px}
+  .h3-panel{gap:9px}
+  .h3-meta .appicon{width:40px;height:40px}
+  .h3-panel h2{font-size:clamp(34px,9vw,46px)}
+  .h3-hook{font-size:19px}
+  .h3-desc{display:none}
+  .h3-meta .eyebrow{font-size:11px;letter-spacing:.1em}
+  .h3-meta .chip{font-size:10px;padding:5px 8px}
+  .h3-panel .btn{min-height:44px;margin-top:2px}
+  .h3-nav{justify-items:stretch}
+  .h3-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px}
+  .h3-tabs::-webkit-scrollbar{display:none}
+  .h3-tabs [role=tab]{flex:none;min-height:42px;font-size:14px;padding-right:13px}
+  .h3-tabs [role=tab] img{width:26px;height:26px}
+  .h3-hint{display:none!important}
+  .h3-card{width:150px;padding:9px;border-radius:14px;gap:6px}
+  .h3c-top img{width:32px;height:32px}
+  .h3c-top b{font-size:14px}
+  .h3c-line,.h3c-shot,.h3c-shot.icons{display:none}
+}
+@media(prefers-reduced-motion:reduce){.h3-on .h3-panel:not([hidden]){animation:none}.h3-poster{transition:none}}
+/* still image for the hero (?poster): only the scene */
+.h3-poster-mode .top,.h3-poster-mode .h3-ui,.h3-poster-mode .h3-front,.h3-poster-mode .h3-back,.h3-poster-mode .h3-poster{display:none}
+.h3-poster-mode .h3-on{margin-top:0}

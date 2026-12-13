@@ -20,16 +20,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#00132B">
 <link rel="icon" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=b6935cbe">
-<script src="/assets/site.js?v=b6935cbe" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=c7893aca">
+<script src="/assets/site.js?v=c7893aca" defer></script>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three-0.187.0/three.module.js","three/addons/":"/assets/vendor/three-0.187.0/addons/"}}</script>
+<link rel="modulepreload" href="/assets/hero/hero.js?v=8997ee24">
+<script type="module" src="/assets/hero/hero.js?v=8997ee24"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/"><img src="/assets/img/etd-suite-logo.png" alt="" width="135" height="96"><span translate="no">ETD Flight</span></a>
+  <a class="brand" href="/"><img src="/assets/img/etd-suite-logo.svg" alt="" width="134" height="96"><span translate="no">ETD Flight</span></a>
   <nav class="nav" aria-label="Main">
     <div class="dd">
       <button type="button" id="products-btn" aria-expanded="false" aria-controls="products-menu">Products <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -49,72 +53,140 @@
   </nav>
 </div></header>
 <main id="main">
-<div class="home-stage"><section class="stage-sec" aria-roledescription="carousel" aria-label="ETD Flight Suite">
-<div class="stage">
-<article class="scard first" data-k="0" data-name="ETD Flight Suite" data-pos="0" role="group" aria-roledescription="slide" aria-label="1 of 5" style="--ph:url(/assets/img/ph-hero-cockpit.webp)">
-  <a class="slink" href="/about.html">
-    <span class="stxt">
-      <span class="shead"><span class="eyebrow">ETD Flight Suite</span></span>
+<section class="hero3d" aria-label="ETD Flight Suite and its four apps" tabindex="-1" data-v="8997ee24">
+<div class="h3-pin">
+  <div class="h3-sky" aria-hidden="true"></div>
+  <img class="h3-poster" src="/assets/hero/poster.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+  <div class="h3-back" aria-hidden="true"></div>
+  <canvas class="h3-gl" aria-hidden="true"></canvas>
+  <div class="h3-front" aria-hidden="true">
+    <a class="h3-card" href="/about.html" data-k="0" tabindex="-1" aria-hidden="true">
+      <span class="h3c-top"><img class="h3-suite-ic" src="/assets/img/etd-suite-logo.svg" alt="" width="44" height="44"><span><b translate="no">ETD Flight Suite</b><span class="chip live">4 apps</span></span></span>
+      <span class="h3c-line">The EFB, and three everyday tools.</span>
+      <span class="h3c-shot icons"><img src="/assets/img/app-flight-day.png" alt="" width="56" height="56"><img src="/assets/img/app-legal-till.png" alt="" width="56" height="56"><img src="/assets/img/app-clean-concept.png" alt="" width="56" height="56"><img src="/assets/img/app-preferred-routes.png" alt="" width="56" height="56"></span>
+    </a>
+    <a class="h3-card" href="/flight-day.html" data-k="1" tabindex="-1" aria-hidden="true">
+      <span class="h3c-top"><img src="/assets/img/app-flight-day.png" alt="" width="44" height="44"><span><b translate="no">ETD Flight Day</b><span class="chip early">EARLY ACCESS</span></span></span>
+      <span class="h3c-line">Your whole flight day on one iPad. Your whole operation in one portal.</span>
+      <span class="h3c-shot tab"><img src="/assets/img/fd-dashboard.webp" alt="" loading="lazy" decoding="async"></span>
+    </a>
+    <a class="h3-card" href="/legal-till.html" data-k="2" tabindex="-1" aria-hidden="true">
+      <span class="h3c-top"><img src="/assets/img/app-legal-till.png" alt="" width="44" height="44"><span><b translate="no">Legal Till</b><span class="chip live">AVAILABLE</span></span></span>
+      <span class="h3c-line">Know exactly what time you are legal till.</span>
+      <span class="h3c-shot phone"><img src="/assets/img/lt-01-result.webp" alt="" loading="lazy" decoding="async"></span>
+    </a>
+    <a class="h3-card" href="/clean-concept.html" data-k="3" tabindex="-1" aria-hidden="true">
+      <span class="h3c-top"><img src="/assets/img/app-clean-concept.png" alt="" width="44" height="44"><span><b translate="no">Clean Concept</b><span class="chip live">AVAILABLE</span></span></span>
+      <span class="h3c-line">Your holdover time, with a timer.</span>
+      <span class="h3c-shot phone"><img src="/assets/img/cc-01-result.webp" alt="" loading="lazy" decoding="async"></span>
+    </a>
+    <a class="h3-card" href="/preferred-routes.html" data-k="4" tabindex="-1" aria-hidden="true">
+      <span class="h3c-top"><img src="/assets/img/app-preferred-routes.png" alt="" width="44" height="44"><span><b translate="no">Preferred Routes</b><span class="chip early">EARLY ACCESS</span></span></span>
+      <span class="h3c-line">The published IFR route, in seconds.</span>
+      <span class="h3c-shot tab"><img src="/assets/img/pr-route-3d.webp" alt="" loading="lazy" decoding="async"></span>
+    </a>
+  </div>
+  <div class="h3-ui">
+    <div class="h3-copy">
       <h1>A real EFB, and the tools pilots use every day.</h1>
-      <span class="sp">ETD Flight Day is the electronic flight bag, on the iPad in the cockpit, with a portal for the office. Legal Till, Clean Concept and Preferred Routes answer the everyday questions: duty time, de-icing, IFR routes. Built by pilots and dispatchers.</span>
-      <span class="btn pri">Our story →</span>
-    </span>
-    <span class="sicons"><span class="si"><img src="/assets/img/app-flight-day.png" alt="" width="96" height="96"><b translate="no">ETD Flight Day</b></span><span class="si"><img src="/assets/img/app-legal-till.png" alt="" width="96" height="96"><b translate="no">Legal Till</b></span><span class="si"><img src="/assets/img/app-clean-concept.png" alt="" width="96" height="96"><b translate="no">Clean Concept</b></span><span class="si"><img src="/assets/img/app-preferred-routes.png" alt="" width="96" height="96"><b translate="no">Preferred Routes</b></span></span>
-  </a>
-</article>
-<article class="scard" data-k="1" data-name="ETD Flight Day" data-pos="1" role="group" aria-roledescription="slide" aria-label="2 of 5" style="--ph:url(/assets/img/ph-flight-day.webp)">
-  <a class="slink" href="/flight-day.html" tabindex="-1">
-    <span class="stxt">
-      <span class="shead"><img class="appicon" src="/assets/img/app-flight-day.png" alt="" width="64" height="64"><span class="eyebrow">The EFB · ETD Flight Day</span><span class="chip early">EARLY ACCESS</span></span>
-      <span class="h">Your whole flight day on one iPad. Your whole operation in one portal.</span>
-      <span class="sp">The electronic flight bag (EFB): the flight day, documents, W&amp;B, performance and flight following on the iPad, with a portal for operations and the office.</span>
-      <span class="btn pri">Open the page →</span>
-    </span>
-    <span class="sscr tab"><img src="/assets/img/fd-dashboard.webp" alt="" loading="lazy" decoding="async"></span>
-  </a>
-</article>
-<article class="scard" data-k="2" data-name="Legal Till" data-pos="2" role="group" aria-roledescription="slide" aria-label="3 of 5" style="--ph:url(/assets/img/ph-legal-till.webp)">
-  <a class="slink" href="/legal-till.html" tabindex="-1">
-    <span class="stxt">
-      <span class="shead"><img class="appicon" src="/assets/img/app-legal-till.png" alt="" width="64" height="64"><span class="eyebrow">Everyday tool · Legal Till</span><span class="chip live">AVAILABLE</span></span>
-      <span class="h">Know exactly what time you are legal till.</span>
-      <span class="sp">Maximum flight duty period and legal till: CAR 700, CAR 604, FAR 117, FAR 135.</span>
-      <span class="btn pri">Open the page →</span>
-    </span>
-    <span class="sscr phone"><img src="/assets/img/lt-01-result.webp" alt="" loading="lazy" decoding="async"></span>
-  </a>
-</article>
-<article class="scard" data-k="3" data-name="Clean Concept" data-pos="-2" role="group" aria-roledescription="slide" aria-label="4 of 5" style="--ph:url(/assets/img/ph-clean-concept.webp)">
-  <a class="slink" href="/clean-concept.html" tabindex="-1">
-    <span class="stxt">
-      <span class="shead"><img class="appicon" src="/assets/img/app-clean-concept.png" alt="" width="64" height="64"><span class="eyebrow">Everyday tool · Clean Concept</span><span class="chip live">AVAILABLE</span></span>
-      <span class="h">Your holdover time, with a timer.</span>
-      <span class="sp">Holdover time from the Transport Canada and FAA guidelines.</span>
-      <span class="btn pri">Open the page →</span>
-    </span>
-    <span class="sscr phone"><img src="/assets/img/cc-01-result.webp" alt="" loading="lazy" decoding="async"></span>
-  </a>
-</article>
-<article class="scard" data-k="4" data-name="Preferred Routes" data-pos="-1" role="group" aria-roledescription="slide" aria-label="5 of 5" style="--ph:url(/assets/img/ph-preferred-routes.webp)">
-  <a class="slink" href="/preferred-routes.html" tabindex="-1">
-    <span class="stxt">
-      <span class="shead"><img class="appicon" src="/assets/img/app-preferred-routes.png" alt="" width="64" height="64"><span class="eyebrow">Everyday tool · Preferred Routes</span><span class="chip early">EARLY ACCESS</span></span>
-      <span class="h">The published IFR route, in seconds.</span>
-      <span class="sp">FAA preferred routes and CFS mandatory routes, by airport pair.</span>
-      <span class="btn pri">Open the page →</span>
-    </span>
-    <span class="sscr tab"><img src="/assets/img/pr-route-3d.webp" alt="" loading="lazy" decoding="async"></span>
-  </a>
-</article>
+      <div class="h3-panels">
+    <article class="h3-panel" id="h3p-suite" role="tabpanel" aria-labelledby="h3t-suite" tabindex="-1">
+      <h2>Always one tool short?</h2>
+      <p class="h3-hook">Scroll to see what’s inside.</p>
+      <p class="h3-desc">ETD Flight Day is the electronic flight bag, on the iPad in the cockpit, with a portal for the office. Legal Till, Clean Concept and Preferred Routes answer the everyday questions: duty time, de-icing, IFR routes. Built by pilots and dispatchers.</p>
+      <a class="btn pri" href="/about.html">Our story →</a>
+    </article>
+    <article class="h3-panel" id="h3p-flight-day" role="tabpanel" aria-labelledby="h3t-flight-day" tabindex="-1">
+      <div class="h3-meta"><img class="appicon" src="/assets/img/app-flight-day.png" alt="" width="52" height="52"><span class="eyebrow">EFB · Operations portal</span><span class="chip early">EARLY ACCESS</span></div>
+      <h2 translate="no">ETD Flight Day</h2>
+      <p class="h3-hook">Your whole flight day on one iPad. Your whole operation in one portal.</p>
+      <p class="h3-desc">The electronic flight bag (EFB): the flight day, documents, W&amp;B, performance and flight following on the iPad, with a portal for operations and the office.</p>
+      <a class="btn pri" href="/flight-day.html">Open the page →</a>
+    </article>
+    <article class="h3-panel" id="h3p-legal-till" role="tabpanel" aria-labelledby="h3t-legal-till" tabindex="-1">
+      <div class="h3-meta"><img class="appicon" src="/assets/img/app-legal-till.png" alt="" width="52" height="52"><span class="eyebrow">Flight duty time</span><span class="chip live">AVAILABLE</span></div>
+      <h2 translate="no">Legal Till</h2>
+      <p class="h3-hook">Know exactly what time you are legal till.</p>
+      <p class="h3-desc">Maximum flight duty period and legal till: CAR 700, CAR 604, FAR 117, FAR 135.</p>
+      <a class="btn pri" href="/legal-till.html">Open the page →</a>
+    </article>
+    <article class="h3-panel" id="h3p-clean-concept" role="tabpanel" aria-labelledby="h3t-clean-concept" tabindex="-1">
+      <div class="h3-meta"><img class="appicon" src="/assets/img/app-clean-concept.png" alt="" width="52" height="52"><span class="eyebrow">De-icing · Holdover time</span><span class="chip live">AVAILABLE</span></div>
+      <h2 translate="no">Clean Concept</h2>
+      <p class="h3-hook">Your holdover time, with a timer.</p>
+      <p class="h3-desc">Holdover time from the Transport Canada and FAA guidelines.</p>
+      <a class="btn pri" href="/clean-concept.html">Open the page →</a>
+    </article>
+    <article class="h3-panel" id="h3p-preferred-routes" role="tabpanel" aria-labelledby="h3t-preferred-routes" tabindex="-1">
+      <div class="h3-meta"><img class="appicon" src="/assets/img/app-preferred-routes.png" alt="" width="52" height="52"><span class="eyebrow">IFR route planning</span><span class="chip early">EARLY ACCESS</span></div>
+      <h2 translate="no">Preferred Routes</h2>
+      <p class="h3-hook">The published IFR route, in seconds.</p>
+      <p class="h3-desc">FAA preferred routes and CFS mandatory routes, by airport pair.</p>
+      <a class="btn pri" href="/preferred-routes.html">Open the page →</a>
+    </article>
+      </div>
+    </div>
+    <div class="h3-nav">
+      <div class="h3-tabs" role="tablist" aria-label="Choose an app"><button type="button" role="tab" id="h3t-suite" aria-controls="h3p-suite" aria-selected="true"><img class="h3-suite-ic" src="/assets/img/etd-suite-logo.svg" alt="" width="28" height="28"><span translate="no">ETD Flight Suite</span></button><button type="button" role="tab" id="h3t-flight-day" aria-controls="h3p-flight-day" aria-selected="false" tabindex="-1"><img src="/assets/img/app-flight-day.png" alt="" width="28" height="28"><span translate="no">ETD Flight Day</span></button><button type="button" role="tab" id="h3t-legal-till" aria-controls="h3p-legal-till" aria-selected="false" tabindex="-1"><img src="/assets/img/app-legal-till.png" alt="" width="28" height="28"><span translate="no">Legal Till</span></button><button type="button" role="tab" id="h3t-clean-concept" aria-controls="h3p-clean-concept" aria-selected="false" tabindex="-1"><img src="/assets/img/app-clean-concept.png" alt="" width="28" height="28"><span translate="no">Clean Concept</span></button><button type="button" role="tab" id="h3t-preferred-routes" aria-controls="h3p-preferred-routes" aria-selected="false" tabindex="-1"><img src="/assets/img/app-preferred-routes.png" alt="" width="28" height="28"><span translate="no">Preferred Routes</span></button></div>
+      <p class="h3-hint" aria-hidden="true">Scroll to fly through the apps</p>
+    </div>
+  </div>
 </div>
-<div class="sctl"><button type="button" class="cbtn sprev" aria-label="Previous card">←</button><div class="sdots"><button type="button" class="sdot" data-k="0" aria-label="1 of 5" aria-current="true"></button><button type="button" class="sdot" data-k="1" aria-label="2 of 5"></button><button type="button" class="sdot" data-k="2" aria-label="3 of 5"></button><button type="button" class="sdot" data-k="3" aria-label="4 of 5"></button><button type="button" class="sdot" data-k="4" aria-label="5 of 5"></button></div><button type="button" class="cbtn snext" aria-label="Next card">→</button></div>
-<p class="shint">Click a card on the side, or swipe, to turn the cards.</p>
-</section></div>
+</section>
+<section class="suite" id="products"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">ETD Flight Suite</div>
+    <h2>The EFB, and three everyday tools.</h2>
+    <p class="lead">ETD Flight Day carries the whole flight day. Three smaller apps answer the questions pilots ask every day. Each one works on its own.</p>
+  </div>
+  <div class="efb-feature" style="--ph:url(/assets/img/ph-flight-day.webp)">
+  <div class="efb-txt">
+    <div class="eyebrow">The EFB</div>
+    <a class="card big" href="/flight-day.html">
+  
+  <div class="row"><img class="appicon sm" src="/assets/img/app-flight-day.png" alt="" width="44" height="44"><span class="chip early">EARLY ACCESS</span></div>
+  <h3 translate="no">ETD Flight Day</h3>
+  <p>The electronic flight bag (EFB): the flight day, documents, W&amp;B, performance and flight following on the iPad, with a portal for operations and the office.</p>
+  <p class="repl">Replaces the trip folder, the signed load sheet and the receipts envelope.</p>
+  <span class="more">See how it works →</span>
+</a>
+  </div>
+  <figure class="fig"><div class="shot tab"><img src="/assets/img/fd-wb-sign.webp" alt="ETD Flight Day: review and sign the W&amp;B of the fictional C-FDMO on the iPad" width="1280" height="889" loading="lazy" decoding="async"></div><figcaption>Real screen, demo data</figcaption></figure>
+</div>
+  <p class="note efbnote">Using an EFB in commercial operations may require an authorization from Transport Canada or the FAA. That authorization remains the operator’s responsibility.</p>
+  <h3 class="tools-h">Everyday tools for pilots</h3>
+  <div class="cards tools">
+<a class="card" href="/legal-till.html">
+  <span class="cph"><img src="/assets/img/ph-legal-till.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="row"><img class="appicon sm" src="/assets/img/app-legal-till.png" alt="" width="44" height="44"><span class="chip live">AVAILABLE</span></div>
+  <h3 translate="no">Legal Till</h3>
+  <p>Maximum flight duty period and legal till: CAR 700, CAR 604, FAR 117, FAR 135.</p>
+  <p class="repl">Replaces the duty-time tables and the mental math.</p>
+  <span class="more">See how it works →</span>
+</a>
+<a class="card" href="/clean-concept.html">
+  <span class="cph"><img src="/assets/img/ph-clean-concept.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="row"><img class="appicon sm" src="/assets/img/app-clean-concept.png" alt="" width="44" height="44"><span class="chip live">AVAILABLE</span></div>
+  <h3 translate="no">Clean Concept</h3>
+  <p>Holdover time from the Transport Canada and FAA guidelines.</p>
+  <p class="repl">Replaces the holdover-time binder on the ramp.</p>
+  <span class="more">See how it works →</span>
+</a>
+<a class="card" href="/preferred-routes.html">
+  <span class="cph"><img src="/assets/img/ph-preferred-routes.webp" alt="" loading="lazy" decoding="async"></span>
+  <div class="row"><img class="appicon sm" src="/assets/img/app-preferred-routes.png" alt="" width="44" height="44"><span class="chip early">EARLY ACCESS</span></div>
+  <h3 translate="no">Preferred Routes</h3>
+  <p>FAA preferred routes and CFS mandatory routes, by airport pair.</p>
+  <p class="repl">Replaces searching the CFS and the FAA route lists.</p>
+  <span class="more">See how it works →</span>
+</a>
+  </div>
+</div></section>
 </main>
 <aside class="disclaimer" aria-label="Decision-support aids."><div class="wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><p><b>Decision-support aids.</b> ETD Flight tools do not replace official sources (CFS, AIP, AFM, the Canadian Aviation Regulations, NAV CANADA and FAA publications, your operator's SOPs) or the judgment of the pilot-in-command and the dispatcher. You remain responsible for checking every result.</p></div></aside>
 <footer class="foot"><div class="wrap">
   <div class="row">
-    <a href="/"><img src="/assets/img/etd-suite-logo.png" alt="ETD Flight Suite" width="62" height="44"></a>
+    <a href="/"><img src="/assets/img/etd-suite-logo.svg" alt="ETD Flight Suite" width="62" height="45"></a>
     <nav aria-label="Terms of Use">
       <a href="/flight-day.html">ETD Flight Day</a>
       <a href="/legal-till.html">Legal Till</a>
@@ -128,7 +200,7 @@
       <a href="/fr/" hreflang="fr" lang="fr">Français</a>
     </nav>
   </div>
-  <small>© <span id="yr">2026</span> Logiciels ETD Flight · Québec, Canada · Photos: Unsplash</small>
+  <small>© <span id="yr">2026</span> Logiciels ETD Flight · Québec, Canada · Photos: Unsplash · 3D model: <a href="https://sketchfab.com/3d-models/bombardier-challenger-300-final-2aa5c1d1004940909f13b184b02ea612" rel="noopener">Challenger 300</a> by SnowCrow, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, recoloured</small>
 </div></footer>
 </body>
 </html>

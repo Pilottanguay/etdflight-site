@@ -1,0 +1,11 @@
+Model Information:
+* title:	Bombardier_Challenger_300_final
+* source:	https://sketchfab.com/3d-models/bombardier-challenger-300-final-2aa5c1d1004940909f13b184b02ea612
+* author:	SnowCrow (https://sketchfab.com/SnowCrow)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Bombardier_Challenger_300_final" (https://sketchfab.com/3d-models/bombardier-challenger-300-final-2aa5c1d1004940909f13b184b02ea612) by SnowCrow (https://sketchfab.com/SnowCrow) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

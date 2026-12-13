@@ -102,48 +102,6 @@
   }
 
 
-  // Home ring of cards: the front card is in the middle; a side card comes forward when clicked.
-  const stageEl = document.querySelector('.stage');
-  if (stageEl) {
-    const cards = [...stageEl.querySelectorAll('.scard')]; const n = cards.length;
-    const dots = [...document.querySelectorAll('.sdot')];
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let cur = 0, timer = 0;
-    const show = (k) => {
-      cur = (k + n) % n;
-      cards.forEach((c, i) => { let d = (i - cur + n) % n; if (d > n / 2) d -= n;
-        c.dataset.pos = String(d); const front = d === 0;
-        c.setAttribute('aria-hidden', front ? 'false' : 'true');
-        const a = c.querySelector('a'); if (front) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); });
-      dots.forEach((b, i) => { if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    };
-    const user = (k) => { clearInterval(timer); timer = 0; show(k); };
-    cards.forEach((c, i) => c.addEventListener('click', (e) => { if (c.dataset.pos !== '0') { e.preventDefault(); user(i); } }));
-    dots.forEach((b, i) => b.addEventListener('click', () => user(i)));
-    document.querySelector('.sprev')?.addEventListener('click', () => user(cur - 1));
-    document.querySelector('.snext')?.addEventListener('click', () => user(cur + 1));
-    stageEl.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); user(cur + 1); cards[cur].querySelector('a').focus(); } if (e.key === 'ArrowLeft') { e.preventDefault(); user(cur - 1); cards[cur].querySelector('a').focus(); } });
-    // swipe
-    let x0 = null, dragged = false;
-    stageEl.addEventListener('pointerdown', (e) => { x0 = e.clientX; dragged = false; });
-    stageEl.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { dragged = true; user(cur + (dx < 0 ? 1 : -1)); } });
-    stageEl.addEventListener('pointercancel', () => { x0 = null; });
-    // iPad / iPhone: touch events as a fallback when the browser cancels the pointer to scroll
-    let tx = null, ty = null;
-    stageEl.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
-    stageEl.addEventListener('touchend', (e) => { if (tx === null) return; const t = e.changedTouches[0]; const dx = t.clientX - tx, dy = t.clientY - ty; tx = null;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) && !dragged) { dragged = true; user(cur + (dx < 0 ? 1 : -1)); setTimeout(() => { dragged = false; }, 400); } }, { passive: true });
-    stageEl.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
-    // gentle rotation until the visitor touches it
-    if (!still) {
-      timer = setInterval(() => show(cur + 1), 6500);
-      stageEl.addEventListener('mouseenter', () => { clearInterval(timer); timer = 0; });
-      stageEl.addEventListener('focusin', () => { clearInterval(timer); timer = 0; });
-    }
-    show(0);
-  }
-
-
   // Product pages: question slider (buttons, dots, keys; swipe is native scrolling).
   document.querySelectorAll('.qs-sec').forEach((sec) => {
     const sl = sec.querySelector('.qslider'); const slides = [...sl.children]; const dots = [...sec.querySelectorAll('.qdots .sdot')];
