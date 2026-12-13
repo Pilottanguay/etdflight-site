@@ -272,7 +272,7 @@ function hero(lang) {
   </div>
   <div class="h3-ui">
     <div class="h3-copy">
-      <h1>${h.h1}</h1>
+      <h1 class="vh">${h.h1}</h1>
       <div class="h3-panels">
     ${suitePanel}
     ${panels}
