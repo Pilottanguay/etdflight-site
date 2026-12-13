@@ -394,12 +394,12 @@ figure,.fig{margin:0}
 .h3-desc{color:#C9D6E6;max-width:30em}
 .h3-panel .btn{margin-top:6px}
 .h3-nav{display:grid;gap:10px;justify-items:start}
-.h3-tabs{display:flex;flex-wrap:wrap;gap:8px}
-.h3-tabs [role=tab]{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 16px 6px 7px;border-radius:999px;border:1px solid rgba(160,200,255,.22);background:rgba(4,22,48,.55);color:var(--dim);font:600 15px var(--sans);cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .3s,border-color .3s,color .3s}
-.h3-tabs [role=tab] img{width:30px;height:30px;border-radius:24%}
+.h3-tabs{display:flex;flex-wrap:wrap;gap:6px;max-width:min(520px,40vw)}
+.h3-tabs [role=tab]{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 12px 4px 5px;border-radius:999px;border:1px solid rgba(160,200,255,.22);background:rgba(4,22,48,.55);color:var(--dim);font:600 13px var(--sans);cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .3s,border-color .3s,color .3s}
+.h3-tabs [role=tab] img{width:24px;height:24px;border-radius:24%}
 .h3-tabs [role=tab]:hover{color:#fff;border-color:rgba(160,200,255,.5)}
 .h3-tabs [role=tab][aria-selected=true]{color:#fff;background:rgba(40,110,190,.42);border-color:rgba(140,205,255,.85);box-shadow:0 0 0 1px rgba(140,205,255,.25),0 10px 30px -12px rgba(70,170,255,.6)}
-.h3-hint{display:none;color:var(--dim2);font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.h3-hint{display:none;color:var(--dim2);font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 
 /* with the script: the hero stays in place while the page scrolls through the four apps */
 .h3-on{margin-top:-69px}
@@ -455,7 +455,7 @@ figure,.fig{margin:0}
   .h3-meta .chip{font-size:10px;padding:5px 8px}
   .h3-panel .btn{min-height:44px;margin-top:2px}
   .h3-nav{justify-items:stretch}
-  .h3-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px}
+  .h3-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px;max-width:none}
   .h3-tabs::-webkit-scrollbar{display:none}
   .h3-tabs [role=tab]{flex:none;min-height:42px;font-size:14px;padding-right:13px}
   .h3-tabs [role=tab] img{width:26px;height:26px}

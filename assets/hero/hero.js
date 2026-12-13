@@ -107,7 +107,7 @@ function init(sec) {
   }, { passive: true });
 
   // ---------- layout of the orbit ----------
-  let rx = 300, ry = 60, lift = 0, cardK = 1;
+  let rx = 300, ry = 60, lift = 0;
   // The scene is framed in the part of the hero nothing covers: under the site header,
   // above the app buttons (computer) or above the text (phone).
   const header = document.querySelector('.top');
@@ -126,18 +126,13 @@ function init(sec) {
       state.hFrac = Math.max(0.3, (bottom - top) / h);
       state.wFrac = 0.52;
       rx = Math.min(w * 0.25, 440); ry = h * 0.08; lift = (bottom - state.cy) * 0.72;
-      // short windows: smaller cards, and the front card always ends above the app buttons
-      cardK = Math.min(1, Math.max(0.68, (h - 160) / 700));
-      const frontH = (cards[0] ? cards[0].offsetHeight : 280) * 0.92 * cardK;
-      const navTop = nav.offsetParent ? nav.getBoundingClientRect().top - pinTop : h;
-      lift = Math.max(0, Math.min(lift, navTop - 16 - frontH / 2 - state.cy - ry));
     } else {
       const bottom = copy.offsetParent ? copy.getBoundingClientRect().top - pinTop - 64 : h * 0.9;
       state.cx = w * 0.5;
       state.cy = (top + bottom) / 2 - 14;
       state.hFrac = Math.max(0.2, (bottom - top - 28) / h);
       state.wFrac = 0.94;
-      rx = w * 0.37; ry = h * 0.025; lift = (bottom - state.cy) * 0.86; cardK = 1;
+      rx = w * 0.37; ry = h * 0.025; lift = (bottom - state.cy) * 0.86;
     }
     // the route map is a backdrop: it keeps the full-hero framing and may run under the header and the text
     state.cyFull = state.wide ? h * 0.47 : h * 0.29;
@@ -156,7 +151,7 @@ function init(sec) {
       const t = (depth + 1) / 2;
       const x = state.cx + Math.sin(a) * rx;
       const y = state.cy + lift * t - ry * (1 - t) * 2 + ry;
-      const s = (0.52 + 0.4 * t * t) * cardK;
+      const s = 0.52 + 0.4 * t * t;
       c.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%) scale(${s.toFixed(3)})`;
       c.style.opacity = (0.28 + 0.72 * Math.pow(t, 1.6)).toFixed(3);
       c.style.zIndex = String(Math.round(t * 100));
