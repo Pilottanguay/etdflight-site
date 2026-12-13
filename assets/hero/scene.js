@@ -285,13 +285,13 @@ export async function start({ canvas, sky, state, version }) {
     const fillDay = 1 - smooth(clamp(c2 / 8.2));
     const fill = Math.max(fillDay, reset);
     const alarmOn = smooth(clamp((0.1 - fillDay) / 0.1)) * (1 - reset) * e[1];
-    const pulse = state.reduced ? 1 : 0.82 + 0.18 * Math.sin(t * 2.6);
+    const pulse = state.reduced ? 1 : 0.88 + 0.12 * Math.sin(t * 1.6);
     ring.material.uniforms.uFill.value = fill;
     ring.material.uniforms.uOpacity.value = e[1];
     ring.material.uniforms.uAlarm.value = alarmOn * pulse;
     alarm.material.uniforms.uI.value = alarmOn * pulse;
     alarm.visible = alarmOn > 0.002;
-    alarmLight.intensity = lite ? 0 : alarmOn * pulse * 7;
+    alarmLight.intensity = lite ? 0 : alarmOn * pulse * 1.4;
     moonFade = 1 - reset;
 
     // Clean Concept: snow, Type I, Type IV, holdover running
@@ -470,6 +470,13 @@ export async function start({ canvas, sky, state, version }) {
   tab = state.active; activate(sceneOf(tab));
   update(0);
   refreshEnv(P, true);
+  {
+    const hid = [];
+    scene.traverse((o) => { if (!o.visible) { o.visible = true; hid.push(o); } });
+    renderer.compile(scene, camera);
+    if (composer) { scene.traverse(darken); renderer.compile(scene, camera); restore(); }
+    for (const o of hid) o.visible = false;
+  }
   render();
   requestAnimationFrame(frame);
 }

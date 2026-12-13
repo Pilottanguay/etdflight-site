@@ -174,7 +174,7 @@ export function makeRing(radius = 6.6, width = 0.16) {
         float tick = smoothstep(0.93, 1.0, cos(f * 6.2831853 * 24.0)) * 0.6;
         // blue while there is time, yellow in the last third, red at the end
         vec3 col = uFill > 0.3 ? mix(uWarn, uCol, smoothstep(0.3, 0.5, uFill)) : mix(uRed, uWarn, smoothstep(0.06, 0.3, uFill));
-        float i = on * (1.1 + head * 5.0) + (1.0 - on) * (0.1 + uAlarm * 0.9) + tick * (0.25 + on * 0.5);
+        float i = on * (1.1 + head * 5.0) + (1.0 - on) * (0.1 + uAlarm * 0.45) + tick * (0.25 + on * 0.5);
         gl_FragColor = vec4(col * i * core * uOpacity, 0.0);
       }`,
     side: THREE.DoubleSide,
@@ -657,16 +657,19 @@ export function makeAlarmDisc(radius = 6.6) {
   const geo = new THREE.CircleGeometry(radius, 96);
   geo.rotateX(-Math.PI / 2);
   const mat = glowBlend(new THREE.ShaderMaterial({
-    uniforms: { uI: { value: 0 }, uR: { value: radius }, uCol: { value: new THREE.Color('#ff2414') } },
+    uniforms: { uI: { value: 0 }, uR: { value: radius }, uCol: { value: new THREE.Color('#ff4a3a') } },
     vertexShader: `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: `uniform float uI, uR; uniform vec3 uCol; varying vec3 vP;
       void main(){
         float r = length(vP.xz) / uR;
-        float a = (0.28 + 0.72 * (1.0 - r * r)) * smoothstep(1.0, 0.9, r);
-        gl_FragColor = vec4(uCol * a * uI * 0.9, 0.0);
+        // a soft band of light along the inside of the ring, fading towards the jet, barely tinting the middle
+        float band = smoothstep(0.4, 0.97, r) * smoothstep(1.0, 0.97, r);
+        float a = band * band * 0.2 + 0.025 * (1.0 - r);
+        gl_FragColor = vec4(uCol * a * uI, 0.0);
       }`,
   }));
-  const disc = glow(new THREE.Mesh(geo, mat));
+  // no bloom on it: a quiet wash of light on the concrete, not a lamp
+  const disc = new THREE.Mesh(geo, mat);
   disc.renderOrder = 1;
   return disc;
 }

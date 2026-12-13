@@ -100,6 +100,48 @@ function init(sec) {
   });
   // clicking the scene gives the hero the focus, so the arrow keys work right away
   pin.addEventListener('pointerdown', (e) => { if (!e.target.closest('a,button')) sec.focus({ preventScroll: true }); });
+
+  // ---------- swipe: a sideways drag turns the cards under the finger ----------
+  let drag = null, swiped = false;
+  pin.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || e.target.closest('.h3-nav')) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, rot0: rotTarget, on: false, lastX: e.clientX, lastT: e.timeStamp, v: 0 };
+    swiped = false;
+  });
+  pin.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+      if (Math.abs(dx) < 10) return;
+      drag.on = true; swiped = true;
+      try { pin.setPointerCapture(e.pointerId); } catch {}
+    }
+    const dt = Math.max(1, e.timeStamp - drag.lastT);
+    drag.v = 0.7 * drag.v + 0.3 * ((e.clientX - drag.lastX) / dt);
+    drag.lastX = e.clientX; drag.lastT = e.timeStamp;
+    rotTarget = drag.rot0 - dx / (rx * 1.1);
+    rot = rotTarget;
+    placeCards();
+  });
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    if (!d.on) return;
+    // let a flick carry on a little, then settle on the nearest card
+    let steps = rotTarget - d.rot0;
+    steps += Math.max(-0.45, Math.min(0.45, -d.v * 120 / (rx * 1.1)));
+    // a short flick still moves one card
+    if (Math.abs(steps) >= 0.18 && Math.abs(steps) < 0.5) steps = Math.sign(steps);
+    rotTarget = d.rot0;
+    select(Math.round(d.rot0 + steps), 'user');
+    if (state.active === (((Math.round(d.rot0) % n) + n) % n)) { rotTarget = Math.round(d.rot0); }
+    kick();
+  }
+  pin.addEventListener('pointerup', endDrag);
+  pin.addEventListener('pointercancel', endDrag);
+  // a swipe that ends on a card does not also open it
+  pin.addEventListener('click', (e) => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; } }, true);
   pin.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     state.px = (e.clientX / state.w) * 2 - 1;
@@ -155,7 +197,6 @@ function init(sec) {
       c.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%) scale(${s.toFixed(3)})`;
       c.style.opacity = (0.28 + 0.72 * Math.pow(t, 1.6)).toFixed(3);
       c.style.zIndex = String(Math.round(t * 100));
-      c.style.setProperty('--blur', ((1 - t) * 2.6).toFixed(2) + 'px');
       // cards behind the jet go under the canvas, so the jet hides them
       const layer = depth > -0.2 ? front : back;
       if (c.parentNode !== layer) layer.appendChild(c);
