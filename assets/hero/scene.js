@@ -261,9 +261,9 @@ export async function start({ canvas, sky, state, version }) {
 
     // Legal Till, in a loop: the day goes by and the ring empties (blue, yellow, red); once it is empty
     // the inside of the ring lights up red; then night gives way to the next dawn and the ring fills again
-    const DAY = 24, c2 = tau[1] % DAY;
-    const reset = smooth(clamp((c2 - 20) / 3.5));
-    const tod = smooth(clamp(c2 / 13));
+    const DAY = 15, c2 = tau[1] % DAY;
+    const reset = smooth(clamp((c2 - 12.2) / 2.4));
+    const tod = smooth(clamp(c2 / 7.5));
     dayPalette(Pday, tod);
     if (reset > 0) mixPalette(Pday, [[DAY_END, 1 - reset], [DAY_START, reset]]);
     // the sun climbs from the left of the jet, arcs over it and sets on the right;
@@ -271,7 +271,7 @@ export async function start({ canvas, sky, state, version }) {
     const look = VIEWS[1].az + 180;
     const sT = clamp(tod / 0.86);
     const sunAz = look + lerp(17, -11, sT), sunEl = 11 * Math.sin(Math.PI * sT) - 0.6;
-    const mT = smooth(clamp((c2 - 10.4) / 7));
+    const mT = smooth(clamp((c2 - 5.8) / 4));
     const moonAz = look + lerp(16, 11, mT), moonEl = lerp(-2, 8.5, mT);
     dirAzEl(sunDir, sunAz, sunEl); dirAzEl(moonDir, moonAz, moonEl);
     // the light comes from whichever is up, steeper than it looks so the shadows stay on the ramp
@@ -282,7 +282,7 @@ export async function start({ canvas, sky, state, version }) {
     const handover = smooth((1.5 - sunEl) / 3);
     Pday.key.copy(lightA).lerp(lightB, handover).normalize();
     Pday.shadow *= 1 - 0.85 * Math.sin(Math.PI * handover);
-    const fillDay = 1 - smooth(clamp(c2 / 15));
+    const fillDay = 1 - smooth(clamp(c2 / 8.2));
     const fill = Math.max(fillDay, reset);
     const alarmOn = smooth(clamp((0.1 - fillDay) / 0.1)) * (1 - reset) * e[1];
     const pulse = state.reduced ? 1 : 0.82 + 0.18 * Math.sin(t * 2.6);
