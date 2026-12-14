@@ -224,7 +224,8 @@ function init(sec) {
   const cardsIn = () => { if (!sec.classList.contains('h3-cards-in')) { sec.classList.add('h3-cards-in'); setTimeout(showHint, 1400); } };
 
   // ---------- touch screens: show the swipe once, with the cards following the hand ----------
-  const touch = matchMedia('(pointer: coarse)').matches;
+  // phones and tablets (an iPad with a trackpad reports a mouse pointer, but still has touch points)
+  const touch = navigator.maxTouchPoints > 0 || matchMedia('(any-pointer: coarse)').matches;
   let hintT0 = 0;
   function showHint() {
     if (!touch || state.reduced || poster || drag) return;

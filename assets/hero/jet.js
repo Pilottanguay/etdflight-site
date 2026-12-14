@@ -84,7 +84,13 @@ function profile(geometry, bins = 96) {
     data[i * 4 + 3] = 1;
   }
   const tex = halfTexture(data, bins);
-  return { tex, z0: bb.min.z, z1: bb.max.z };
+  // height on the fuselage at any z, read the way the shader reads the texture (linear between texel centres)
+  const at = (z, c) => {
+    const x = Math.min(bins - 1, Math.max(0, ((z - bb.min.z) / (bb.max.z - bb.min.z)) * bins - 0.5));
+    const i = Math.floor(x), f = x - i, j = Math.min(bins - 1, i + 1);
+    return data[i * 4 + c] * (1 - f) + data[j * 4 + c] * f;
+  };
+  return { tex, z0: bb.min.z, z1: bb.max.z, at };
 }
 
 // Half-float data texture: unlike full floats, every WebGL 2 device (iPhone included) can filter it smoothly.
@@ -94,6 +100,14 @@ function halfTexture(data, width) {
   const tex = new THREE.DataTexture(h, width, 1, THREE.RGBAFormat, THREE.HalfFloatType);
   tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.needsUpdate = true;
   return tex;
+}
+
+// Cabin windows: one straight row, at the level of the highest window
+// (each window used to sit at its own height on the fuselage, so the row followed the belly line)
+function winRow(prof, z, spacing, count, frac) {
+  let y = -1e9;
+  for (let k = 0; k < count; k++) { const zk = z - k * spacing; y = Math.max(y, prof.at(zk, 0) + frac * prof.at(zk, 1)); }
+  return new THREE.Vector4(z, spacing, count, y);
 }
 
 // Wing leading edge along the span: furthest-forward z for each |x|.
@@ -192,7 +206,7 @@ varying vec3 vP; varying vec3 vNo; varying float vUp;
 uniform vec3 uWhite, uNavy, uBlue, uBlue2, uSilver, uGlass, uUnder;
 uniform sampler2D uProfile, uLE, uDecal;
 uniform vec4 uProf; // z0, z1, wing max |x|, LEN
-uniform vec4 uWin;  // first window z, spacing, count, height (in half heights above centre)
+uniform vec4 uWin;  // first window z, spacing, count, height of the row (one level for every window)
 uniform vec4 uLogo; // fin logo centre z, centre y, half width, half height
 uniform vec4 uReg;  // registration centre z, centre y, half width, half height
 uniform vec4 uScreen;  // windscreen: rear post z, lower edge y, upper edge y
@@ -230,7 +244,7 @@ vec3 livery(vec3 base){
   float sideness = abs(vP.x) / pr.b;
   if (sideness > 0.55) {
     float k = clamp(floor((uWin.x - vP.z) / uWin.y + 0.5), 0.0, uWin.z - 1.0);
-    vec2 d = vec2(vP.z - (uWin.x - k * uWin.y), vP.y - (pr.r + uWin.w * pr.g));
+    vec2 d = vec2(vP.z - (uWin.x - k * uWin.y), vP.y - uWin.w);
     float sd = sdBox2(d, vec2(0.083, 0.118), 0.07);
     float waa = max(fwidth(sd), 0.002);
     float glass = 1.0 - smoothstep(-waa, waa, sd);
@@ -425,7 +439,7 @@ export async function loadJet({ url, logoUrl, registration = 'C-GETD' }) {
   const shared = {
     uProfile: { value: prof.tex }, uLE: { value: le.tex }, uDecal: { value: decalTex },
     uProf: { value: new THREE.Vector4(prof.z0, prof.z1, le.maxX, LEN) },
-    uWin: { value: new THREE.Vector4(2.38, 0.47, 7, 0.24) },
+    uWin: { value: winRow(prof, 2.38, 0.47, 7, 0.24) },
     uLogo: { value: new THREE.Vector4(fb.min.z + (fb.max.z - fb.min.z) * 0.55, fb.min.y + (fb.max.y - fb.min.y) * 0.42, 0.43, 0.43) },
     uReg: { value: new THREE.Vector4((nb.min.z + nb.max.z) / 2 + 0.06, (nb.min.y + nb.max.y) / 2 + 0.02, 0.36, 0.36) },
     uScreen: { value: new THREE.Vector4(3.79, 1.168, 1.384, 0) },
