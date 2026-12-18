@@ -2,6 +2,7 @@
 // 0 ETD Flight Suite: night, the camera pulls back from the logo on the tail to reveal the jet.
 // 1 ETD Flight Day: night ramp, lights on, split-flap board.  2 Legal Till: dawn to sunset, duty-time ring.
 // 3 Clean Concept: snow, Type I then Type IV.  4 Preferred Routes: the jet flies CYUL-KBOS over a chart.
+// 5 Ops Sched: blue hour; the block schedule on a big screen, three iPhones send, accept and approve a shift swap.
 // hero.js owns the page (scroll, buttons, cards) and shares `state`; this file only draws.
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -28,6 +29,8 @@ function palette(o) {
 const NIGHT = palette({ top: '#01050d', mid: '#05152e', hor: '#173a66', low: '#040b17', az: 40, el: 48, keyCol: '#ffd9ab', keyInt: 2.6, sky: '#2a4b7a', ground: '#07090c', hemi: 0.55, env: 0.6, box: 0.8, exposure: 0.95, shadow: 0.85 });
 const SNOW = palette({ top: '#141e2b', mid: '#2b394b', hor: '#56647a', low: '#1a222d', az: 25, el: 64, keyCol: '#e2eaf4', keyInt: 1.05, sky: '#9fb0c4', ground: '#3d444d', hemi: 0.85, env: 0.7, box: 0.55, exposure: 0.86, shadow: 0.4 });
 const INTRO = palette({ top: '#01040b', mid: '#041026', hor: '#10294d', low: '#030912', az: 55, el: 40, keyCol: '#ffd5a3', keyInt: 1.7, sky: '#22406a', ground: '#06080b', hemi: 0.4, env: 0.5, box: 0.9, exposure: 0.92, shadow: 0.8 });
+// Ops Sched: blue hour, cool light, the ramp lit for the night shift
+const OPS = palette({ top: '#050d24', mid: '#14245a', hor: '#4a5aa0', low: '#0b1230', az: -120, el: 38, keyCol: '#cfdcff', keyInt: 1.9, sky: '#4a63a6', ground: '#0b0d14', hemi: 0.6, env: 0.6, box: 0.75, exposure: 0.98, shadow: 0.7 });
 const CHART = palette({ top: '#00132b', mid: '#011a38', hor: '#03224a', low: '#00132b', az: -30, el: 60, keyCol: '#dcecff', keyInt: 2.0, sky: '#3a5f8f', ground: '#0a1220', hemi: 0.6, env: 0.55, box: 0.5, exposure: 1.0, shadow: 0 });
 // Legal Till: a day goes by
 const DAY_KEYS = [
@@ -71,6 +74,7 @@ const VIEWS = [
   { az: 58, el: 23, target: new THREE.Vector3(0, 2.4, 0), w: 12.5, h: 9.2, fov: 30 },
   { az: 10, el: 42, target: new THREE.Vector3(-2, 0, 13), w: 112, h: 92, fov: 30, full: true },
   { az: 90, el: 3, target: new THREE.Vector3(0, 2.1, -3.3), w: 1.8, h: 1.3, fov: 30 }, // opening: set every frame
+  { az: 132, el: 34, target: new THREE.Vector3(-0.8, 2.6, 0.7), w: 22.5, h: 18, fov: 34 },  // Ops Sched: the schedule on the ramp, the iPhones and the jet behind
 ];
 
 const BOARD = {
@@ -169,6 +173,34 @@ export async function start({ canvas, sky, state, version }) {
   const map = fx.makeMap();
   scene.add(map.group);
   const bodies = fx.makeSkyBodies();
+  // Ops Sched: the week of shifts lies on the ramp under the jet, as if the jet were parked on it, read from the
+  // camera of that scene (top of the schedule away from it); the three iPhones float above its far edge
+  // While the owner decides, ?ops=flap (split-flap roster) or ?ops=paper (paper schedule, then the app) shows another idea.
+  const opsLang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
+  const opsMode = new URLSearchParams(location.search).get('ops') || 'ground';
+  const opsDir = new THREE.Vector3(Math.sin(132 * DEG), 0, Math.cos(132 * DEG));        // towards the camera of that scene
+  const opsRight = new THREE.Vector3(opsDir.z, 0, -opsDir.x);                            // the camera's right
+  let grid;
+  if (opsMode === 'flap') {
+    grid = fx.makeRosterBoard(opsLang);
+    grid.group.scale.setScalar(0.5);
+    grid.group.position.set(0, jetTop + 1.4 + grid.size.h * 0.25, 0.3);
+    grid.group.rotation.y = 132 * DEG;
+    VIEWS[5] = { az: 132, el: 9, target: new THREE.Vector3(0, 4.4, 0), w: 13, h: 10.5, fov: 34 };
+  } else if (opsMode === 'paper') {
+    grid = fx.makePaperBoard(opsLang);
+    grid.group.scale.setScalar(0.95);
+    grid.group.position.copy(opsDir).multiplyScalar(7).addScaledVector(opsRight, 5.2);
+    grid.group.position.y = grid.group.userData.baseY * 0.95;
+    grid.group.rotation.y = 132 * DEG - 0.18;
+    VIEWS[5] = { az: 132, el: 7, target: new THREE.Vector3().copy(opsDir).multiplyScalar(4).addScaledVector(opsRight, 2.4).setY(3.4), w: 14.5, h: 8.5, fov: 34 };
+  } else {
+    grid = fx.makeShiftGrid(opsLang, { phoneScale: 0.36, phoneLift: 1.3 });
+    grid.group.position.set(Math.sin(132 * DEG) * 1.5, 0.05, Math.cos(132 * DEG) * 1.5);
+    grid.group.rotation.set(-Math.PI / 2, 132 * DEG, 0, 'YXZ');
+    grid.group.scale.setScalar(2.1);
+  }
+  scene.add(grid.group);
   scene.add(bodies.group);
 
   // ---------- post-processing: bloom on lights only ----------
@@ -227,12 +259,13 @@ export async function start({ canvas, sky, state, version }) {
   }
 
   // ---------- timing ----------
-  // scenes 0-3 are the apps, 4 the opening shot; the page's first tab is the opening
-  const W = [0, 0, 0, 0, 1];          // how much of each scene is showing
-  const tau = [0, 0, 0, 0, 0];        // time since each scene came forward
+  // scenes 0-3 are the apps, 4 the opening shot, 5 Ops Sched; the page's first tab is the opening
+  const NS = 6;
+  const W = [0, 0, 0, 0, 1, 0];       // how much of each scene is showing
+  const tau = [0, 0, 0, 0, 0, 0];     // time since each scene came forward
   let active = -1, tab = -1, deicePhase = -1, t = 0;
-  const reducedTau = [3, 11.5, 13.5, 5, 9];
-  const sceneOf = (k) => (k === 0 ? 4 : k - 1);
+  const reducedTau = [3, 11.5, 13.5, 5, 9, 12];
+  const sceneOf = (k) => (k === 0 ? 4 : k === 5 ? 5 : k - 1);
   function activate(i) {
     active = i;
     tau[i] = state.reduced ? (Number.isFinite(state.at) ? state.at : reducedTau[i]) : 0;
@@ -250,7 +283,7 @@ export async function start({ canvas, sky, state, version }) {
 
   function update(dt) {
     if (state.active !== tab) { tab = state.active; activate(sceneOf(tab)); }
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < NS; i++) {
       const target = i === active ? 1 : 0;
       W[i] = state.reduced ? target : W[i] + (target - W[i]) * (1 - Math.exp(-dt * 1.7));
     }
@@ -306,6 +339,8 @@ export async function start({ canvas, sky, state, version }) {
     weather.uTime.value = t;
     const phase = t3 < 4.5 ? 0 : t3 < 8.5 ? 1 : t3 < 12.5 ? 2 : 3;
     if (active === 2 && phase !== deicePhase) { deicePhase = phase; board.setText(DEICE[phase], [], state.reduced); }
+    // Ops Sched: the board flips through the swap; a still frame shows it approved
+    grid.update(tau[5], e[5], dt, state.reduced);
     snow.material.uniforms.uTime.value = t;
     snow.material.uniforms.uOpacity.value = e[2] * (phase === 3 ? 0.7 : 1);
     snow.visible = e[2] > 0.01;
@@ -321,7 +356,7 @@ export async function start({ canvas, sky, state, version }) {
     spray.update(state.reduced ? 0 : dt, 0.02);
     const ru = ramp.userData.uniforms;
     ru.uSnowG.value = snowAmt * e[2];
-    ru.uWet.value = Math.max(e[2] * 0.8, e[0] * 0.55, e[4] * 0.6);
+    ru.uWet.value = Math.max(e[2] * 0.8, e[0] * 0.55, e[4] * 0.6, e[5] * 0.45);
     ru.uOpacity.value = 1 - e[3];
     ramp.visible = e[3] < 0.995;
 
@@ -349,19 +384,19 @@ export async function start({ canvas, sky, state, version }) {
     board.group.position.copy(overChart ? (state.wide ? boardChartWide : boardChartNarrow) : boardHome);
     board.group.scale.setScalar(overChart ? (state.wide ? 6.2 : 4.6) : 1);
     // in the opening shot the board is not there yet: it flips in with ETD Flight Day
-    board.setOpacity(smooth(Math.abs(e[3] - 0.5) * 2.5 - 0.25) * (1 - e[4]));
+    board.setOpacity(smooth(Math.abs(e[3] - 0.5) * 2.5 - 0.25) * (1 - e[4]) * (1 - e[5]));
 
     // lights
     const night = 1 - smooth((tod - 0.05) / 0.25) * (1 - smooth((tod - 0.75) / 0.2));
-    lights.update(t, { nav: clamp(e[0] + e[4] + e[1] * 0.85 + e[3]), beacon: clamp(e[0] + e[4] + e[3]), strobe: e[3] }, lerp(1, 1.6, f));
-    airport.material.uniforms.uOpacity.value = clamp(e[0] + e[4] * 0.9 + e[1] * night * 0.8 + e[2] * 0.25) * (1 - e[3]);
+    lights.update(t, { nav: clamp(e[0] + e[4] + e[1] * 0.85 + e[3] + e[5]), beacon: clamp(e[0] + e[4] + e[3] + e[5]), strobe: e[3] }, lerp(1, 1.6, f));
+    airport.material.uniforms.uOpacity.value = clamp(e[0] + e[4] * 0.9 + e[1] * night * 0.8 + e[2] * 0.25 + e[5] * 0.85) * (1 - e[3]);
     // logo lights wash the fin at night, as on the real aircraft
-    const logoLit = clamp(e[4] + e[0] * 0.85 + e[1] * night * 0.6) * (1 - e[3]);
+    const logoLit = clamp(e[4] + e[0] * 0.85 + e[1] * night * 0.6 + e[5] * 0.7) * (1 - e[3]);
     for (const l of logoLights) l.intensity = logoLit * 9;
     airport.visible = airport.material.uniforms.uOpacity.value > 0.01;
 
     // sky and light
-    mixPalette(P, [[NIGHT, n[0]], [Pday, n[1]], [SNOW, n[2]], [CHART, n[3]], [INTRO, n[4]]]);
+    mixPalette(P, [[NIGHT, n[0]], [Pday, n[1]], [SNOW, n[2]], [CHART, n[3]], [INTRO, n[4]], [OPS, n[5]]]);
     hemi.color.copy(P.sky); hemi.groundColor.copy(P.ground); hemi.intensity = P.hemi;
     key.color.copy(P.keyCol); key.intensity = P.keyInt;
     key.shadow.intensity = P.shadow;
@@ -391,7 +426,7 @@ export async function start({ canvas, sky, state, version }) {
     camState.target.set(0, 0, 0);
     const aspect = state.w / state.h;
     const wFrac = state.wFrac || 0.52, hFrac = state.hFrac || 0.8;
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < NS; i++) {
       const v = VIEWS[i];
       const tanH = Math.tan((v.fov * DEG) / 2);
       const hf = v.full ? (state.hFracFull || hFrac) : hFrac;

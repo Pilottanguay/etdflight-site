@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://etdflight.com/sitemap.xml

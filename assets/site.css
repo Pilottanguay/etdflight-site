@@ -36,6 +36,7 @@ p{margin:0}
 .chip{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.06em;border:1px solid;border-radius:999px;padding:6px 10px;white-space:nowrap}
 .chip.live{color:var(--grn);border-color:var(--grnb)}
 .chip.early{color:var(--amb);border-color:var(--ambb)}
+.chip.soon{color:#8FD2FF;border-color:rgba(143,210,255,.45)}
 
 /* header / nav */
 .top{position:sticky;top:0;z-index:20;background:rgba(0,19,43,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
@@ -416,7 +417,7 @@ figure,.fig{margin:0}
 /* with the script: the hero stays in place while the page scrolls through the four apps */
 .h3-on{margin-top:-69px}
 .h3-on .h3-pin{position:sticky;top:0;height:100svh;min-height:520px}
-.h3-on.h3-scroll{height:500svh}
+.h3-on.h3-scroll{height:calc(var(--h3n,5) * 100svh)}
 .h3-on .h3-panel[hidden]{display:none}
 .h3-on .h3-panel:not([hidden]){animation:h3in .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes h3in{from{opacity:0;transform:translateY(14px)}}
@@ -447,6 +448,14 @@ figure,.fig{margin:0}
 .h3c-shot.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-content:center;padding:0 10px;background:linear-gradient(160deg,#0b2a52,#021a3b)}
 .h3c-shot.icons img{width:100%;height:auto;aspect-ratio:1;border-radius:24%;object-fit:cover;box-shadow:0 8px 18px -8px rgba(0,0,0,.8)}
 .h3-suite-ic{object-fit:contain;background:#021a3b;padding:3px}
+/* Ops Sched card: a week of shifts, in the colours of the app (block view) */
+.h3c-shot.sched{display:grid;grid-template-columns:20px repeat(7,1fr);grid-auto-rows:1fr;gap:3px;padding:8px 8px 9px;background:#0E1016}
+.sched i{display:grid;place-items:center;border-radius:4px;font:600 9px/1 var(--mono);font-style:normal;color:#0b1a2e}
+.sched .os-h{background:none;color:var(--dim2);font-size:8.5px;letter-spacing:.04em}
+.sched .os-who{background:none;color:#C9D6E6;font-size:8.5px;justify-items:start}
+.sched .os-off{background:none;position:relative}.sched .os-off::after{content:"";width:7px;height:1.5px;background:#4A5160}
+.sched .os-d{background:#3E6BF5;color:#fff}
+.sched .os-n{background:#8B5CF6;color:#fff}
 /* the app cards come into orbit once the camera has pulled back from the tail */
 .h3-on .h3-front,.h3-on .h3-back{opacity:0;transition:opacity 1.6s ease}
 .h3-cards-in .h3-front,.h3-cards-in .h3-back{opacity:1}
@@ -475,7 +484,7 @@ figure,.fig{margin:0}
   .h3-card{width:150px;padding:9px;border-radius:14px;gap:6px}
   .h3c-top img{width:32px;height:32px}
   .h3c-top b{font-size:14px}
-  .h3c-line,.h3c-shot,.h3c-shot.icons{display:none}
+  .h3c-line,.h3c-shot,.h3c-shot.icons,.h3c-shot.sched{display:none}
 }
 /* touch screens: a hand shows the sideways swipe once, until the visitor has swiped */
 .h3-swipe{display:none}
@@ -493,3 +502,10 @@ figure,.fig{margin:0}
 /* still image for the hero (?poster): only the scene */
 .h3-poster-mode .top,.h3-poster-mode .h3-ui,.h3-poster-mode .h3-front,.h3-poster-mode .h3-back,.h3-poster-mode .h3-poster{display:none}
 .h3-poster-mode .h3-on{margin-top:0}
+/* home: trial button + story link in the suite panel; "beside your tools" band; pricing page */
+.h3-panel .ctas{gap:10px}
+.h3-story{display:inline-block;margin-top:10px;color:var(--dim);font-size:15px}
+.h3-story:hover{color:#fff}
+.beside .wrap{display:grid;gap:18px;justify-items:start}.beside .lead{max-width:780px}
+.pricing-app .gi-head h2{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.pricing-app .plans{margin-bottom:22px}

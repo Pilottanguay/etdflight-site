@@ -45,6 +45,7 @@
       'legal-till': ['support+legaltill@etdflight.com', 'Legal Till'],
       'clean-concept': ['support+cleanconcept@etdflight.com', 'Clean Concept'],
       'preferred-routes': ['support+preferredroutes@etdflight.com', 'Preferred Routes'],
+      'ops-sched': ['support@etdflight.com', 'Ops Sched'],
     };
     const topic = form.elements.topic;
     const pre = new URLSearchParams(location.search).get('product');

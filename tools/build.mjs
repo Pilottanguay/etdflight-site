@@ -54,7 +54,7 @@ const T = {
     home: 'Home', products: 'Products', contact: 'Contact', terms: 'Terms of Use', privacy: 'Privacy Policy',
     allProducts: 'All products', switchTo: 'Français', switchShort: 'FR', switchLabel: 'Version française',
     skip: 'Skip to content', menu: 'Main',
-    live: 'AVAILABLE', early: 'EARLY ACCESS', about: 'About', faq: 'FAQ', learn: 'See how it works →',
+    live: 'AVAILABLE', early: 'EARLY ACCESS', soon: 'IN PROGRESS', about: 'About', faq: 'FAQ', pricing: 'Pricing', learn: 'See how it works →',
     talk: 'Talk to us',
     disclaimerB: 'Decision-support aids.',
     disclaimer: "ETD Flight tools do not replace official sources (CFS, AIP, AFM, the Canadian Aviation Regulations, NAV CANADA and FAA publications, your operator's SOPs) or the judgment of the pilot-in-command and the dispatcher. You remain responsible for checking every result.",
@@ -68,7 +68,7 @@ const T = {
     home: 'Accueil', products: 'Produits', contact: 'Contact', terms: "Conditions d'utilisation", privacy: 'Politique de confidentialité',
     allProducts: 'Tous les produits', switchTo: 'English', switchShort: 'EN', switchLabel: 'English version',
     skip: 'Aller au contenu', menu: 'Principal',
-    live: 'DISPONIBLE', early: 'ACCÈS ANTICIPÉ', about: 'À propos', faq: 'FAQ', learn: 'Voir comment ça marche →',
+    live: 'DISPONIBLE', early: 'ACCÈS ANTICIPÉ', soon: 'EN COURS', about: 'À propos', faq: 'FAQ', pricing: 'Prix', learn: 'Voir comment ça marche →',
     talk: 'Nous écrire',
     disclaimerB: "Outils d'aide à la décision.",
     disclaimer: "Les outils ETD Flight ne remplacent pas les sources officielles (CFS, AIP, AFM, Règlement de l'aviation canadien, publications de NAV CANADA et de la FAA, SOP de votre exploitant) ni le jugement du commandant de bord et du régulateur de vol. Vous restez responsable de vérifier chaque résultat.",
@@ -80,6 +80,8 @@ const T = {
   },
 };
 
+// Structured data (schema.org) for search engines and AI assistants.
+const ORG = { '@context': 'https://schema.org', '@type': 'Organization', name: 'ETD Flight', legalName: 'Logiciels ETD Flight', url: SITE + '/', logo: SITE + '/assets/img/apple-touch-icon.png', email: 'support@etdflight.com', address: { '@type': 'PostalAddress', addressRegion: 'QC', addressCountry: 'CA' } };
 const href = (lang, slug) => (lang === 'fr' ? '/fr/' : '/') + (slug === 'index.html' ? '' : slug);
 const chip = (lang, s) => `<span class="chip ${s}">${T[lang][s]}</span>`;
 
@@ -109,6 +111,10 @@ function page({ lang, slug, title, desc, body, current, head = '' }) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${share}">
+<script type="application/ld+json">${JSON.stringify(ORG)}</script>
 <meta name="theme-color" content="#00132B">
 <link rel="icon" href="/assets/img/favicon.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -129,10 +135,12 @@ ${head}</head>
 ${menu}
 <a class="all" href="${href(lang, 'about.html')}">${t.about} · ETD Flight Suite</a>
 <a class="all menu-s" href="${href(lang, 'faq.html')}">${t.faq}</a>
+<a class="all menu-s" href="${href(lang, 'pricing.html')}">${t.pricing}</a>
       </div>
     </div>
     <a class="hide-s" href="${href(lang, 'about.html')}"${current === 'about' ? ' aria-current="page"' : ''}>${t.about}</a>
     <a class="hide-s" href="${href(lang, 'faq.html')}"${current === 'faq' ? ' aria-current="page"' : ''}>${t.faq}</a>
+    <a class="hide-s" href="${href(lang, 'pricing.html')}"${current === 'pricing' ? ' aria-current="page"' : ''}>${t.pricing}</a>
     <a href="${href(lang, 'contact.html')}"${current === 'contact' ? ' aria-current="page"' : ''}>${t.contact}</a>
     <a class="lang" translate="no" href="${href(other, slug)}" hreflang="${other}" lang="${other}" aria-label="${t.switchLabel}">${t.switchShort}</a>
   </nav>
@@ -148,6 +156,7 @@ ${body}
       ${PRODUCTS.map((id) => `<a href="${href(lang, id + '.html')}">${P[id].name}</a>`).join('\n      ')}
       <a href="${href(lang, 'about.html')}">${t.about}</a>
       <a href="${href(lang, 'faq.html')}">${t.faq}</a>
+      <a href="${href(lang, 'pricing.html')}">${t.pricing}</a>
       <a href="${href(lang, 'contact.html')}">${t.contact}</a>
       <a href="${href(lang, 'terms.html')}">${t.terms}</a>
       <a href="${t.privacyHref}">${t.privacy}</a>
@@ -227,11 +236,29 @@ const PH_BAND = { 'flight-day': 'ph-hero-cockpit', 'legal-till': 'ph-legal-till'
 // Home hero: the jet in the middle, the four apps orbiting it as cards (assets/hero/).
 // Scroll, the app buttons, the cards or the arrow keys pick the app; the jet changes with it.
 const HERO = {
-  en: { label: 'ETD Flight Suite and its four apps', tabs: 'Choose an app', open: 'Open the page →', hint: 'Scroll to fly through the apps', story: 'Our story →', apps: '4 apps',
+  en: { label: 'ETD Flight Suite: four apps, and Ops Sched in progress', tabs: 'Choose an app', open: 'Open the page →', hint: 'Scroll to fly through the apps', story: 'Our story →', trial: 'Try Legal Till free →', prices: 'See prices', apps: '4 apps',
     slogan: 'Always one tool short?', inside: 'Scroll to see what’s inside.', load: 'Preflight check', swipe: 'Swipe to turn the cards' },
-  fr: { label: 'ETD Flight Suite et ses quatre apps', tabs: 'Choisir une app', open: 'Ouvrir la page →', hint: 'Faites défiler pour passer d’une app à l’autre', story: 'Notre histoire →', apps: '4 apps',
+  fr: { label: 'ETD Flight Suite : quatre apps, et Ops Sched en cours', tabs: 'Choisir une app', open: 'Ouvrir la page →', hint: 'Faites défiler pour passer d’une app à l’autre', story: 'Notre histoire →', trial: 'Essayer Legal Till gratuitement →', prices: 'Voir les prix', apps: '4 apps',
     slogan: 'Il vous manque toujours un outil?', inside: 'Faites défiler pour voir ce qu’il y a dedans.', load: 'Vérification prévol', swipe: 'Glissez pour tourner les cartes' },
 };
+// Ops Sched: in progress, a card in the hero only (no page yet; the button opens the contact form).
+// The card shows a week of shifts in the colours of the app (fictional initials, no real people); the 3D scene shows the swap.
+const OPS = { id: 'ops-sched', name: 'Ops Sched', status: 'soon',
+  en: { eyebrow: 'Scheduling · Airline OCC', hook: 'Shift schedules for the 24/7 operations centre.', line: 'For airline operations control departments: dispatch, crew scheduling, crew tracking, maintenance control. Set up for your department, with or without a collective agreement.', card: 'Schedules for the 24/7 operations centre.', open: 'Ask about it →',
+    D: 'D', days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'] },
+  fr: { eyebrow: 'Horaires · OCC aérien', hook: 'Les horaires du centre des opérations, 24 h sur 24.', line: 'Pour les départements du contrôle des opérations des compagnies aériennes : régulation des vols, affectation et suivi des équipages, contrôle de maintenance. Monté pour votre département, avec ou sans convention collective.', card: 'Les horaires du centre des opérations 24/7.', open: 'Nous en parler →',
+    D: 'J', days: ['L', 'M', 'M', 'J', 'V', 'S', 'D'] },
+};
+// a week of shifts: D day (J in French), N night, - off
+const OPS_WEEK = [['AL', 'DD--NNN'], ['BK', 'NN--DDD'], ['CR', '--DDN--'], ['DM', 'DD-NN--']];
+function opsWeek(lang) {
+  const o = OPS[lang];
+  const head = `<i class="os-h"></i>` + o.days.map((d) => `<i class="os-h">${d}</i>`).join('');
+  const rows = OPS_WEEK.map(([who, w], r) => `<i class="os-who">${who}</i>` + [...w].map((c, d) => {
+    return c === '-' ? `<i class="os-off"></i>` : `<i class="os-${c === 'D' ? 'd' : 'n'}">${c === 'D' ? o.D : 'N'}</i>`;
+  }).join('')).join('');
+  return `<span class="h3c-shot sched">${head}${rows}</span>`;
+}
 const HERO_SHOT = { 'flight-day': ['fd-dashboard', 'tab'], 'legal-till': ['lt-01-result', 'phone'], 'clean-concept': ['cc-01-result', 'phone'], 'preferred-routes': ['pr-route-3d', 'tab'] };
 function hero(lang) {
   const h = HOME[lang]; const s = HERO[lang];
@@ -240,7 +267,8 @@ function hero(lang) {
       <h2>${esc(s.slogan)}</h2>
       <p class="h3-hook">${esc(s.inside)}</p>
       <p class="h3-desc">${esc(h.lead)}</p>
-      <a class="btn pri" href="${href(lang, 'about.html')}">${s.story}</a>
+      <div class="ctas"><a class="btn pri" href="${href(lang, 'legal-till.html#get')}">${s.trial}</a><a class="btn" href="${href(lang, 'pricing.html')}">${s.prices}</a></div>
+      <a class="h3-story" href="${href(lang, 'about.html')}">${s.story}</a>
     </article>`;
   const suiteTab = `<button type="button" role="tab" id="h3t-suite" aria-controls="h3p-suite" aria-selected="true"><img class="h3-suite-ic" src="/assets/img/etd-suite-logo.svg" alt="" width="28" height="28"><span translate="no">ETD Flight Suite</span></button>`;
   const suiteCard = `<a class="h3-card" href="${href(lang, 'about.html')}" data-k="0" tabindex="-1" aria-hidden="true">
@@ -254,14 +282,27 @@ function hero(lang) {
       <p class="h3-hook">${esc(PROD[id][lang].h1)}</p>
       <p class="h3-desc">${esc(P[id][lang].line)}</p>
       <a class="btn pri" href="${href(lang, id + '.html')}">${s.open}</a>
-    </article>`).join('\n    ');
-  const tabs = suiteTab + PRODUCTS.map((id, k) => `<button type="button" role="tab" id="h3t-${id}" aria-controls="h3p-${id}" aria-selected="false" tabindex="-1"><img src="/assets/img/app-${id}.png" alt="" width="28" height="28"><span translate="no">${P[id].name}</span></button>`).join('');
+    </article>`).join('\n    ') + `
+    <article class="h3-panel" id="h3p-${OPS.id}" role="tabpanel" aria-labelledby="h3t-${OPS.id}" tabindex="-1">
+      <div class="h3-meta"><img class="appicon" src="/assets/img/app-${OPS.id}.png" alt="" width="52" height="52"><span class="eyebrow">${esc(OPS[lang].eyebrow)}</span>${chip(lang, OPS.status)}</div>
+      <h2 translate="no">${OPS.name}</h2>
+      <p class="h3-hook">${esc(OPS[lang].hook)}</p>
+      <p class="h3-desc">${esc(OPS[lang].line)}</p>
+      <a class="btn pri" href="${href(lang, 'contact.html?product=' + OPS.id)}">${OPS[lang].open}</a>
+    </article>`;
+  const tabs = suiteTab + PRODUCTS.map((id, k) => `<button type="button" role="tab" id="h3t-${id}" aria-controls="h3p-${id}" aria-selected="false" tabindex="-1"><img src="/assets/img/app-${id}.png" alt="" width="28" height="28"><span translate="no">${P[id].name}</span></button>`).join('')
+    + `<button type="button" role="tab" id="h3t-${OPS.id}" aria-controls="h3p-${OPS.id}" aria-selected="false" tabindex="-1"><img src="/assets/img/app-${OPS.id}.png" alt="" width="28" height="28"><span translate="no">${OPS.name}</span></button>`;
   const cards = suiteCard + '\n    ' + PRODUCTS.map((id, k) => `<a class="h3-card" href="${href(lang, id + '.html')}" data-k="${k + 1}" tabindex="-1" aria-hidden="true">
       <span class="h3c-top"><img src="/assets/img/app-${id}.png" alt="" width="44" height="44"><span><b translate="no">${P[id].name}</b>${chip(lang, P[id].status)}</span></span>
       <span class="h3c-line">${esc(PROD[id][lang].h1)}</span>
       <span class="h3c-shot ${HERO_SHOT[id][1]}"><img src="/assets/img/${HERO_SHOT[id][0]}.webp" alt="" loading="lazy" decoding="async"></span>
-    </a>`).join('\n    ');
-  return `<section class="hero3d" aria-label="${s.label}" tabindex="-1" data-v="${HERO_V}">
+    </a>`).join('\n    ') + `
+    <a class="h3-card h3c-ops" href="${href(lang, 'contact.html?product=' + OPS.id)}" data-k="${PRODUCTS.length + 1}" tabindex="-1" aria-hidden="true">
+      <span class="h3c-top"><img src="/assets/img/app-${OPS.id}.png" alt="" width="44" height="44"><span><b translate="no">${OPS.name}</b>${chip(lang, OPS.status)}</span></span>
+      <span class="h3c-line">${esc(OPS[lang].card)}</span>
+      ${opsWeek(lang)}
+    </a>`;
+  return `<section class="hero3d" aria-label="${s.label}" tabindex="-1" data-v="${HERO_V}" style="--h3n:${PRODUCTS.length + 2}">
 <div class="h3-pin">
   <div class="h3-sky" aria-hidden="true"></div>
   <img class="h3-poster" src="/assets/hero/poster.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
@@ -326,11 +367,11 @@ function cards(lang, here) {
 // ---------- home ----------
 const HOME = {
   en: {
-    title: 'ETD Flight — Electronic flight bag (EFB) for pilots, dispatchers and operators',
+    title: 'ETD Flight — EFB and pilot tools: duty time, de-icing, IFR routes',
     desc: 'ETD Flight Suite is an electronic flight bag in four apps: ETD Flight Day (documents, W&B, performance, flight following, expenses and an office portal), Legal Till (max flight duty period), Clean Concept (de-icing holdover time) and Preferred Routes (IFR routes). Built in Québec.',
     eyebrow: 'ETD Flight Suite',
     h1: 'A real EFB, and the tools pilots use every day.',
-    lead: 'ETD Flight Day is the electronic flight bag, on the iPad in the cockpit, with a portal for the office. Legal Till, Clean Concept and Preferred Routes answer the everyday questions: duty time, de-icing, IFR routes. Built by pilots and dispatchers.',
+    lead: 'ETD Flight Day is the electronic flight bag, on the iPad in the cockpit, with a portal for the office. Legal Till, Clean Concept and Preferred Routes answer the everyday questions: duty time, de-icing, IFR routes. Every result shows the rule it comes from: a decision aid, never a replacement. Built by pilots and dispatchers.',
     start: 'Take the pre-flight check', see: 'Talk to us',
     heroAlt: ['ETD Flight Day on iPad: today’s flight, preflight requirements and a document cross-check', 'Legal Till on a phone: maximum FDP and legal till', 'Clean Concept on a phone: holdover time with a countdown'],
     suiteEyebrow: 'ETD Flight Suite',
@@ -371,11 +412,11 @@ const HOME = {
     finCta: 'Ask us anything',
   },
   fr: {
-    title: 'ETD Flight — Sac de vol électronique (EFB) pour pilotes, régulateurs et exploitants',
+    title: 'ETD Flight — EFB et outils pour pilotes : temps de service, dégivrage, routes IFR',
     desc: 'ETD Flight Suite est un sac de vol électronique en quatre apps : ETD Flight Day (documents, masse et centrage, performances, suivi de vol, dépenses et portail du bureau), Legal Till (période de service de vol maximale), Clean Concept (temps d’efficacité du dégivrage) et Preferred Routes (routes IFR). Conçu au Québec.',
     eyebrow: 'ETD Flight Suite',
     h1: 'Un vrai EFB, et les outils que les pilotes utilisent chaque jour.',
-    lead: 'ETD Flight Day est le sac de vol électronique, sur l’iPad dans le cockpit, avec un portail pour le bureau. Legal Till, Clean Concept et Preferred Routes répondent aux questions de tous les jours : temps de service, dégivrage, routes IFR. Conçu par des pilotes et des régulateurs de vol.',
+    lead: 'ETD Flight Day est le sac de vol électronique, sur l’iPad dans le cockpit, avec un portail pour le bureau. Legal Till, Clean Concept et Preferred Routes répondent aux questions de tous les jours : temps de service, dégivrage, routes IFR. Chaque résultat montre la règle d’où il vient : une aide à la décision, jamais un remplacement. Conçu par des pilotes et des régulateurs de vol.',
     start: 'Faire la vérification avant vol', see: 'Nous écrire',
     heroAlt: ['ETD Flight Day sur iPad : vol du jour, exigences avant vol et contre-vérification des documents', 'Legal Till sur téléphone : FDP maximale et heure limite légale', 'Clean Concept sur téléphone : temps d’efficacité avec compte à rebours'],
     suiteEyebrow: 'ETD Flight Suite',
@@ -451,16 +492,28 @@ ${tools}
 </div></section>`;
 }
 
+const BESIDE = {
+  en: { h: 'Works beside the tools you already use.', p: 'Legal Till, Clean Concept and Preferred Routes each answer one question, fast. They sit next to ForeFlight, Garmin Pilot or whatever your operator already runs, on the phone, the iPad or a computer. Nothing to switch, nothing to migrate.', cta: 'See prices and free trials →' },
+  fr: { h: 'Fonctionne à côté des outils que vous utilisez déjà.', p: 'Legal Till, Clean Concept et Preferred Routes répondent chacune à une question, vite. Elles s’ajoutent à ForeFlight, Garmin Pilot ou à ce que votre exploitant utilise déjà, sur le téléphone, l’iPad ou l’ordinateur. Rien à changer, rien à migrer.', cta: 'Voir les prix et les essais gratuits →' },
+};
+function beside(lang) {
+  const b = BESIDE[lang];
+  return `<section class="band beside"><div class="wrap">
+  <h2>${b.h}</h2>
+  <p class="lead">${b.p}</p>
+  <div class="ctas"><a class="btn pri" href="${href(lang, 'pricing.html')}">${b.cta}</a></div>
+</div></section>`;
+}
 function home(lang) {
   const h = HOME[lang];
-  const body = `${hero(lang)}\n${suiteSection(lang)}`;
+  const body = `${hero(lang)}\n${suiteSection(lang)}\n${beside(lang)}`;
   return page({ lang, slug: 'index.html', title: h.title, desc: h.desc, body, current: 'home', head: HERO_HEAD });
 }
 
 // ---------- about ----------
 const ABOUT = {
   en: {
-    title: 'About ETD Flight — our story and our goal', desc: 'ETD Flight is a Canadian company created by people who have worked in aviation for nearly 20 years: dispatchers, flight operations specialists and pilots.',
+    title: 'About ETD Flight — an EFB built by pilots and dispatchers', desc: 'ETD Flight is a Canadian company created by people who have worked in aviation for nearly 20 years: dispatchers, flight operations specialists and pilots.',
     eyebrow: 'About ETD Flight', h1: 'Built by people who dispatch and fly.',
     lead: 'ETD Flight is a Canadian company created by people who have worked in the aviation industry for nearly 20 years.',
     storyH: 'Our story',
@@ -472,7 +525,7 @@ const ABOUT = {
     where: 'Québec, Canada. Apps in English, website in English and French.',
   },
   fr: {
-    title: 'À propos d’ETD Flight — notre histoire et notre objectif', desc: 'ETD Flight est une entreprise canadienne créée par des gens qui travaillent dans l’aviation depuis près de 20 ans : régulateurs de vol, spécialistes des opérations aériennes et pilotes.',
+    title: 'À propos d’ETD Flight — un EFB conçu par des pilotes et des régulateurs', desc: 'ETD Flight est une entreprise canadienne créée par des gens qui travaillent dans l’aviation depuis près de 20 ans : régulateurs de vol, spécialistes des opérations aériennes et pilotes.',
     eyebrow: 'À propos d’ETD Flight', h1: 'Conçu par des régulateurs de vol et des pilotes.',
     lead: 'ETD Flight est une entreprise canadienne créée par des gens qui travaillent dans l’industrie aéronautique depuis près de 20 ans.',
     storyH: 'Notre histoire',
@@ -545,7 +598,7 @@ const GET = {
     },
   },
 };
-function getIt(lang, id) {
+function getParts(lang, id) {
   const g = GET[lang]; const p = P[id];
   const buttons = [];
   if (STORE[id]) buttons.push(`<a class="btn pri" href="${STORE[id]}" rel="noopener">${g.appStore}</a>`);
@@ -554,6 +607,10 @@ function getIt(lang, id) {
   if (SOON[id]) buttons.push(`<span class="btn" aria-disabled="true">${g.asSoon}</span>`);
   if (STORE[id] || SOON[id]) buttons.push(`<span class="btn" aria-disabled="true">${g.play}</span>`);
   const plans = g.plans[id].map(([name, sub, prices, foot]) => `<div class="plan"><div class="pl-h"><b>${name}</b><small>${sub}</small></div><div class="pl-p">${prices.map(([v, per]) => `<span><strong>${v}</strong>${per ? ` <em>${per}</em>` : ''}</span>`).join(`<i>${g.or}</i>`)}</div><p>${foot}</p></div>`).join('');
+  return { plans, buttons };
+}
+function getIt(lang, id) {
+  const g = GET[lang]; const p = P[id]; const { plans, buttons } = getParts(lang, id);
   return `<section class="band getit" id="get"><div class="wrap">
   <div class="gi-head"><img class="appicon" src="/assets/img/app-${id}.png" alt="" width="72" height="72"><div><div class="eyebrow">${p.name}</div><h2>${g.h}</h2></div></div>
   <div class="gi-grid">
@@ -563,6 +620,35 @@ function getIt(lang, id) {
   <div class="ctas">${buttons.join('')}</div>
   <p class="note">${g.priceNote}</p>
 </div></section>`;
+}
+
+// ---------- pricing (all apps on one page; plans come from GET) ----------
+const PRICING = {
+  en: { title: 'Pricing — Legal Till, Clean Concept, ETD Flight Day, Preferred Routes · ETD Flight', desc: 'Prices of the ETD Flight Suite apps in Canadian dollars: Legal Till and Clean Concept with a free trial, ETD Flight Day and Preferred Routes in early access.',
+    eyebrow: 'ETD Flight Suite', h1: 'Pricing', lead: 'Legal Till and Clean Concept are on sale today, each with a free trial: no charge until the trial ends. ETD Flight Day and Preferred Routes are in early access: write to us.', page: 'See how it works →', pay: 'Secure payment by Stripe on the web, or through the App Store.' },
+  fr: { title: 'Prix — Legal Till, Clean Concept, ETD Flight Day, Preferred Routes · ETD Flight', desc: 'Prix des apps ETD Flight Suite en dollars canadiens : Legal Till et Clean Concept avec essai gratuit, ETD Flight Day et Preferred Routes en accès anticipé.',
+    eyebrow: 'ETD Flight Suite', h1: 'Prix', lead: 'Legal Till et Clean Concept sont en vente aujourd’hui, chacune avec un essai gratuit : aucun frais avant la fin de l’essai. ETD Flight Day et Preferred Routes sont en accès anticipé : écrivez-nous.', page: 'Voir comment ça marche →', pay: 'Paiement sécurisé par Stripe sur le web, ou par l’App Store.' },
+};
+const PRICING_ORDER = ['legal-till', 'clean-concept', 'flight-day', 'preferred-routes'];
+function pricing(lang) {
+  const c = PRICING[lang]; const g = GET[lang];
+  const blocks = PRICING_ORDER.map((id) => { const { plans, buttons } = getParts(lang, id); const p = P[id];
+    return `<section class="band getit pricing-app" id="${id}"><div class="wrap">
+  <div class="gi-head"><img class="appicon" src="/assets/img/app-${id}.png" alt="" width="72" height="72"><div><div class="eyebrow">${esc(p[lang].short)}</div><h2 translate="no">${p.name} ${chip(lang, p.status)}</h2></div></div>
+  <div class="plans">${plans}</div>
+  <div class="ctas">${buttons.join('')}<a class="btn" href="${href(lang, id + '.html')}">${c.page}</a></div>
+</div></section>`; }).join('\n');
+  const body = `<section class="hero prod-hero"><div class="hero-photo" aria-hidden="true" style="background-image:url(/assets/img/ph-hero-cockpit.webp)"></div><div class="wrap">
+  <div class="txt">
+    <div class="eyebrow">${c.eyebrow}</div>
+    <h1>${c.h1}</h1>
+    <p class="lead">${c.lead}</p>
+    <div class="facts"><span>· ${c.pay}</span></div>
+  </div>
+</div></section>
+${blocks}
+<div class="wrap"><p class="note" style="padding:24px 0 48px">${g.priceNote}</p></div>`;
+  return page({ lang, slug: 'pricing.html', title: c.title, desc: c.desc, body, current: 'pricing' });
 }
 
 // ---------- FAQ ----------
@@ -827,7 +913,7 @@ const CONTACT = {
     how: 'How this form works', howP: 'The form does not send anything by itself and stores nothing on this site. It opens your own email app with the message ready; you press Send.',
     or: 'Or write directly to', name: 'Name', email: 'Email', role: 'Role', org: 'Operator or company', topic: 'Product', reason: 'Subject', msg: 'Message', optional: '(optional)',
     roles: ['', 'Pilot', 'Dispatcher / flight follower', 'Crew scheduling', 'Operations / management', 'Accounting / office', 'Other'],
-    topics: [['general', 'General question'], ['flight-day', 'ETD Flight Day'], ['legal-till', 'Legal Till'], ['clean-concept', 'Clean Concept'], ['preferred-routes', 'Preferred Routes']],
+    topics: [['general', 'General question'], ['flight-day', 'ETD Flight Day'], ['legal-till', 'Legal Till'], ['clean-concept', 'Clean Concept'], ['preferred-routes', 'Preferred Routes'], ['ops-sched', 'Ops Sched']],
     reasons: ['Question', 'Early access or demo', 'Support', 'Suggestion', 'Partnership'],
     send: 'Write the email', ph: 'Your question, your operation, your fleet…',
   },
@@ -837,7 +923,7 @@ const CONTACT = {
     how: 'Comment fonctionne ce formulaire', howP: 'Le formulaire n’envoie rien de lui-même et ne conserve rien sur ce site. Il ouvre votre propre application de courriel avec le message prêt; c’est vous qui appuyez sur Envoyer.',
     or: 'Ou écrivez directement à', name: 'Nom', email: 'Courriel', role: 'Rôle', org: 'Exploitant ou entreprise', topic: 'Produit', reason: 'Objet', msg: 'Message', optional: '(facultatif)',
     roles: ['', 'Pilote', 'Régulateur / suivi des vols', 'Affectation des équipages', 'Opérations / direction', 'Comptabilité / bureau', 'Autre'],
-    topics: [['general', 'Question générale'], ['flight-day', 'ETD Flight Day'], ['legal-till', 'Legal Till'], ['clean-concept', 'Clean Concept'], ['preferred-routes', 'Preferred Routes']],
+    topics: [['general', 'Question générale'], ['flight-day', 'ETD Flight Day'], ['legal-till', 'Legal Till'], ['clean-concept', 'Clean Concept'], ['preferred-routes', 'Preferred Routes'], ['ops-sched', 'Ops Sched']],
     reasons: ['Question', 'Accès anticipé ou démonstration', 'Soutien', 'Suggestion', 'Partenariat'],
     send: 'Rédiger le courriel', ph: 'Votre question, votre exploitation, votre flotte…',
   },
@@ -925,7 +1011,18 @@ for (const lang of ['en', 'fr']) {
   for (const id of PRODUCTS) { out(lang, id + '.html', product(lang, id)); n++; }
   out(lang, 'about.html', about(lang)); n++;
   out(lang, 'faq.html', faq(lang)); n++;
+  out(lang, 'pricing.html', pricing(lang)); n++;
   out(lang, 'contact.html', contact(lang)); n++;
   out(lang, 'terms.html', terms(lang)); n++;
 }
-console.log(`${n} pages written`);
+// robots.txt and sitemap.xml (every page, EN + FR, with hreflang)
+const SLUGS = ['index.html', ...PRODUCTS.map((id) => id + '.html'), 'pricing.html', 'about.html', 'faq.html', 'contact.html', 'terms.html'];
+const url = (lang, slug) => `${SITE}${href(lang, slug)}`;
+writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${['en', 'fr'].flatMap((lang) => SLUGS.map((slug) => `<url><loc>${url(lang, slug)}</loc><xhtml:link rel="alternate" hreflang="en" href="${url('en', slug)}"/><xhtml:link rel="alternate" hreflang="fr" href="${url('fr', slug)}"/></url>`)).join('\n')}
+<url><loc>${SITE}/privacy.html</loc></url>
+</urlset>
+`);
+writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`${n} pages written, sitemap.xml and robots.txt`);

@@ -1,7 +1,7 @@
 // Still image of the home hero (assets/hero/poster.jpg): shown instead of the 3D in browsers without WebGL
 // (and without the script). By default: the end of the opening shot, the whole jet on its stand.
 // Run after changing the scene: node tools/hero-poster.mjs (needs Google Chrome and Node 22+).
-// node tools/hero-poster.mjs <scene 1-5> <file.jpg> [seconds] saves another scene (1 is the opening, 2-5 the apps), at a given moment, somewhere else.
+// node tools/hero-poster.mjs <scene 1-6> <file.jpg> [seconds] saves another scene (1 is the opening, 2-5 the apps, 6 Ops Sched), at a given moment, somewhere else.
 // It serves the site on a free local port, opens /?poster (scene only, no animation) in headless Chrome,
 // waits until the scene says it is drawn, and saves a 1600x900 JPEG.
 import { createServer } from 'node:http';
@@ -15,6 +15,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCENE = process.argv[2] || '1';
 const OUT = process.argv[3] || join(ROOT, 'assets', 'hero', 'poster.jpg');
 const AT = process.argv[4] ? `&at=${encodeURIComponent(process.argv[4])}` : '';
+// optional fifth argument: more of the query string, e.g. ops=flap
+const EXTRA = process.argv[5] ? `&${process.argv[5]}` : '';
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.json': 'application/json' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -50,7 +52,7 @@ try {
 
   await send('Emulation.setDeviceMetricsOverride', { width: 1600, height: 900, deviceScaleFactor: 1, mobile: false });
   await send('Page.enable');
-  await send('Page.navigate', { url: `${site}/?poster&scene=${SCENE}${AT}` });
+  await send('Page.navigate', { url: `${site}/?poster&scene=${SCENE}${AT}${EXTRA}` });
   const until = Date.now() + 120000;
   for (;;) {
     const r = await send('Runtime.evaluate', { expression: 'document.documentElement.dataset.heroReady || ""', returnByValue: true });
